@@ -1,4 +1,4 @@
-import { Section, StagePlaceholder, MobileMore } from '../components/ui/Section'
+import { Section, MobileMore } from '../components/ui/Section'
 
 const EFFECTS = [
   { name: 'Aurora', text: 'Green and gold ribbons drift slowly over the mountains.' },
@@ -22,7 +22,8 @@ export function Magic() {
       }
     >
       <div className="mt-12 grid gap-10 max-md:mt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <StagePlaceholder label="Aurora, fireflies, sparkles · Phase 3" className="hidden h-[24rem] lg:flex" />
+        {/* Left column stays open so the aurora and fireflies show through. */}
+        <div className="hidden lg:block" aria-hidden="true" />
         <MobileMore label="The five kinds of magic">
         <dl className="glass flex flex-col divide-y divide-gold/12 rounded-panel px-5 sm:px-6 max-md:mt-3 max-md:border-0 max-md:bg-transparent max-md:px-0 max-md:shadow-none max-md:backdrop-blur-none">
           {EFFECTS.map((e) => (

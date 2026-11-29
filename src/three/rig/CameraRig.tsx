@@ -78,7 +78,16 @@ export function CameraRig() {
     }
 
     // Santa section during a flight: aim at the sleigh so it stays in view (the camera position keeps its shot).
-    if (st.santaFlying && st.activeSection === 'santa' && !focus) goalLook.lerp(santaPosition, 0.55)
+    if (st.santaFlying && st.activeSection === 'santa' && !focus) {
+      goalLook.lerp(santaPosition, aspect < 1 ? 0.92 : 0.55) // phones: narrow frame, follow closely
+      if (aspect < 1) {
+        // Phones show the scene only in the top ~half (the stage above the card): aim below the sleigh
+        // so it sits in the middle of that stage, not at the bottom edge behind the hint.
+        const dist = goalPos.distanceTo(goalLook)
+        const halfH = Math.tan((((camera as THREE.PerspectiveCamera).fov ?? 42) * Math.PI) / 360) * dist
+        goalLook.y -= halfH * 0.45
+      }
+    }
 
     // Slower, more cinematic easing for the first approach; brisker between sections afterwards.
     const rate = started.current ? 1.7 : 0.9

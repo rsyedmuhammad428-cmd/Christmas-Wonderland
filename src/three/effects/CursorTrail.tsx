@@ -34,7 +34,7 @@ const vertex = /* glsl */ `
     p.x += sin(aSeed * 40.0 + age * 3.0) * 0.02 * life;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
-    float size = mix(0.1, 0.03, life) * (0.7 + aSeed * 0.6);
+    float size = mix(0.05, 0.015, life) * (0.7 + aSeed * 0.6);
     gl_PointSize = clamp(size * uViewH * uPixelRatio / max(-mv.z, 0.5), 1.0, 24.0);
     vAlpha = (age < 0.0 || age > ${LIFE.toFixed(2)}) ? 0.0 : pow(1.0 - life, 1.6) * (0.55 + 0.45 * aSeed);
   }
@@ -48,7 +48,7 @@ const fragment = /* glsl */ `
     float g = pow(texture2D(uMap, gl_PointCoord).r, 1.8);
     float a = g * vAlpha;
     if (a < 0.004) discard;
-    gl_FragColor = vec4(uColor * a * 1.5, 1.0); // head slightly above the bloom threshold
+    gl_FragColor = vec4(uColor * a * 0.75, 1.0); // stays under the bloom threshold: faint dust, not a glowing streak
     #include <colorspace_fragment>
   }
 `

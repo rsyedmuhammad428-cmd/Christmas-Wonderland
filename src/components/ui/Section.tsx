@@ -97,18 +97,3 @@ export function MobileMore({ label, children, className = '' }: { label: string;
 export function GlassPanel({ children, className = '', as: Tag = 'div' }: { children: ReactNode; className?: string; as?: 'div' | 'aside' | 'article' }) {
   return <Tag className={`glass rounded-panel ${className}`}>{children}</Tag>
 }
-
-/**
- * PLACEHOLDER marker for regions the 3D scene will occupy in later phases.
- * Visually quiet on purpose; removed once the scene lands.
- */
-export function StagePlaceholder({ label, className = '' }: { label: string; className?: string }) {
-  return (
-    <div
-      className={`pointer-events-none flex items-end justify-end rounded-panel border border-dashed border-gold/20 p-4 max-md:hidden ${className}`}
-      data-placeholder="3d-stage"
-    >
-      <span className="rounded-pill bg-emerald-deep/70 px-2.5 py-1 text-xs text-snow/85">{label}</span>
-    </div>
-  )
-}
