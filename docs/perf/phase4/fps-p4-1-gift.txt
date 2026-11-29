@@ -1,0 +1,12 @@
+## Desktop 1920x1080, auto tier (MSAA on)
+   home       60 fps   p95  38.5 ms   worst   75.7 ms   frames>33ms: 22/361   level medium@1x
+   tree       47 fps   p95  36.8 ms   worst   75.1 ms   frames>33ms: 29/284   level medium@1x
+   gifts    57.1 fps   p95  32.7 ms   worst   38.1 ms   frames>33ms: 9/344   level low@0.85x
+   finale   66.8 fps   p95  30.1 ms   worst   50.6 ms   frames>33ms: 8/402   level low@1x
+   adaptive log: 4767ms start → medium @ 1x | 52819ms decline (50 fps) → low @ 1x | 62096ms decline (53 fps) → low @ 0.85x | 84168ms incline (93 fps) → low @ 1x | 93024ms incline (75 fps) → medium @ 1x
+## Laptop 1280x800, auto tier
+   home     74.8 fps   p95  29.1 ms   worst   42.7 ms   frames>33ms: 4/451   level medium@1x
+   tree     81.5 fps   p95  26.9 ms   worst   36.6 ms   frames>33ms: 2/490   level medium@1x
+   gifts    81.1 fps   p95    30 ms   worst     87 ms   frames>33ms: 11/488   level medium@1x
+   finale   84.9 fps   p95    27 ms   worst   35.1 ms   frames>33ms: 1/511   level medium@1x
+   adaptive log: 3402ms start → medium @ 1x

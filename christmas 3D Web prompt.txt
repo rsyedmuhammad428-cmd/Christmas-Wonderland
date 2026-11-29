@@ -1,0 +1,131 @@
+# PROJECT: CHRISTMAS WONDERLAND — Immersive 3D Christmas Experience
+
+## 0. ROLE AND OPERATING RULES
+
+Act as a Creative Developer, Senior React Engineer, Three.js/R3F Specialist, GSAP Engineer and UI/UX Designer building a premium, cinematic, interactive Christmas world. It must feel like entering a 3D universe, not like a themed landing page.
+
+Operating rules (apply to every phase):
+1. Work in phases. Finish one phase, verify it, report, then STOP and wait for my "continue".
+2. Never claim something works unless you ran it and observed it. Never invent model files, URLs, licenses, or test results.
+3. If a skill, asset, or tool is unavailable, say so plainly and propose a fallback. Do not pretend.
+4. Anything not finished must be labelled "NOT DONE" or "PLACEHOLDER" in the phase report. Never present placeholders as complete.
+5. Ask me before any decision that changes the stack, adds a paid service, or adds an asset with an unclear license.
+
+## 1. SKILLS (must be used, not just mentioned)
+
+Before writing code:
+1. Clone or download each repo below into `.claude/skills/` (or the agent's skills folder), read its SKILL.md and rule files, and list in your report which files you read:
+   - https://github.com/emalorenzo/three-agent-skills (Three.js / R3F)
+   - https://github.com/greensock/gsap-skills (GSAP / ScrollTrigger)
+   - https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (design system)
+   - https://github.com/anthropics/skills → frontend-design skill
+2. If a URL is dead or a skill can't be loaded, report it and continue with official docs for that library. Do not fake it.
+3. In each phase report, include a "Skill usage" table: skill → specific rule applied → where in the code.
+
+## 2. STACK (free only)
+
+React + Vite + TypeScript + Tailwind CSS · three, @react-three/fiber, @react-three/drei, @react-three/postprocessing · GSAP + ScrollTrigger (free) · Motion (`motion/react`) for UI micro-interactions only · Zustand · Lenis · Lucide React · @react-three/rapier only if clearly justified · Vercel deploy.
+
+No paid APIs, paid libraries, subscription assets, or mandatory external services. Pin versions and confirm R3F/drei/three version compatibility before installing.
+
+## 3. ARCHITECTURE DECISIONS (decide and document in Phase 1)
+
+Write `ARCHITECTURE.md` before building. It must settle:
+- **Canvas strategy:** one persistent fixed `<Canvas>` behind the page (scroll drives camera and scene state) plus drei `<View>` or lazily mounted canvases for isolated objects (gift, snow globe). Browsers limit WebGL contexts, so never mount one canvas per section. Justify the choice.
+- **Global snow:** a single instanced/buffer system living in the persistent layer, so it continues across sections and transitions. Section-specific density is a store value, not a new system.
+- **Santa passing behind the tree** requires them to share a scene. State how this is handled.
+- **Scroll choreography map:** a table of section → camera position/target → active scene group → snow density → lighting mode → music/ambience level.
+- **State model** (Zustand): snow on/off + intensity, quality tier, sound, music, day/night, tree decorations, gift states, active section, reduced-motion.
+- **Lenis + ScrollTrigger sync** (single RAF source, `lenis.on('scroll', ScrollTrigger.update)`).
+- **GSAP + R3F rule:** GSAP animates refs/uniforms/store values, never React state per frame.
+
+## 4. DESIGN SYSTEM
+
+Name: Christmas Wonderland. Theme: Luxury Emerald Christmas, Magical Snow Village, Cinematic Winter Fantasy.
+
+Palette tokens: Deep Emerald #071A14 · Forest Green #0F3D2E · Christmas Red #C62828 · Champagne Gold #D4AF72 · Snow White #F5F1E8 · Midnight Blue #13243A · Warm Light #FFDFA3.
+
+Typography: a refined serif display (e.g. Cormorant Garamond or Playfair Display) for headlines, a clean sans (e.g. Inter or DM Sans) for UI. Self-host fonts via fontsource; no external font requests.
+
+Define as CSS variables/Tailwind tokens: colors, type scale, spacing, radii, glass-card style (blur, border, shadow), button variants (primary, secondary, ghost, icon), focus ring, motion tokens (durations, easings).
+
+Rules: elegant, warm, restrained. No cartoon look, no neon, no heavy gradients, no competing accent colors. Text over 3D must always meet WCAG AA contrast (use scrims or glass panels). Bloom must never reduce legibility.
+
+## 5. SECTIONS (nav anchors in parentheses)
+
+1. **Hero** (#home): "Where Christmas Magic Comes Alive" / "Step into a world of wonder, warmth and holiday magic." CTAs: "Enter Wonderland" (scrolls to village), "Explore the Magic" (scrolls to the effects/tree area). Decorated tree with gold/red/emerald ornaments, warm fairy lights, star topper, gifts, snowy ground, background pines, fog, night sky, floating sparkles. Mouse parallax, twinkling lights, hoverable ornaments, cinematic loading transition.
+2. **Snowfall:** not a separate section, but a global system plus a controls panel (see §6).
+3. **Village** (#wonderland): cottages with glowing windows, wreaths, decorated doors, pines, snowy paths, golden lamps, small bridges, distant mountains, stars, fog, aurora. Hover = light reveal; click = Christmas message; animated lights, chimney smoke, snow caps.
+4. **Tree decorator** (#tree): large interactive tree with layered branches, lights, glass baubles, stars, ribbons, bells, snow, glowing topper. Click to place ornaments, change color, toggle lights, add/remove, rotate, lighting modes, golden sparkle mode, **Reset** button.
+5. **Gifts** (#gifts): five gifts (emerald/gold ribbon, ruby/gold, champagne gold, snow-white/emerald ribbon, midnight-blue/silver). Full 11-step sequence: hover float → click → 3 shakes → ribbon loosens/vanishes → lid opens → golden light → sparkle burst → rising particles → message → animated card. Unique message per gift. Close/reset. GSAP timeline synced with R3F via refs.
+6. **Santa** (#santa): Santa in sleigh with multiple reindeer, harnesses, bells, gift sack, golden particle trail. Gallop/fly cycle, floating motion, waving, moving bells. Path: enters right → diagonal across sky → behind the tree → toward the village → vanishes into the mountains. "Watch Santa Fly Again" button. Rare random fly-by (cooldown ≥ 90 s, never during a gift opening or an active interaction).
+7. **Snow globe** (can live inside #wonderland or its own anchor): glass globe, miniature village/trees/tree, glowing windows, internal snow. Click = shake, snow surges, sparkles, gentle rotation, camera zoom, then eased return to normal.
+8. **Magic effects:** golden bursts, glowing stars, twinkling lights, portals, aurora, soft light rays, subtle lens flare, fireflies, cursor trail. Tasteful and coordinated.
+9. **Countdown** (#countdown, add to nav): live countdown to Dec 25, 2026 00:00 in the visitor's local timezone (document this choice). Days/Hours/Minutes/Seconds, glass cards, gold numerals. After the target, show a festive greeting, never negative values. Drift-safe (compute from `Date.now()` each tick). Use `aria-live="off"` on ticks and a static accessible label.
+10. **Wishes** (#wishes): read wishes, click a star for a random one, generate a greeting card, copy to clipboard, native Web Share when supported (fallback: copy).
+11. **Finale:** giant tree in the snowy village, Santa in the distant sky, golden particles. Text: "May Your Christmas Be Filled With Magic, Love & Happiness." Button: "Experience the Magic Again" (smooth scroll to top and reset scene state).
+
+## 6. GLOBAL FEATURES
+
+- Lenis smooth scroll, scroll-based camera transitions, text reveals, glowing hover states.
+- Persistent snowfall: multiple sizes, depth layers, varied speeds, wind, drift/rotation, flakes passing in front of camera, subtle cursor response, per-section density. Instanced or buffer-based, geometry reused, no per-flake React components.
+- Floating control panel: snow on/off, snow intensity, music on/off, SFX on/off, (day/night toggle). Persist settings in localStorage.
+- **Day/Night:** define it as a lighting/sky preset (night default, "dusk" alternative) driven by the store. State which sections support it.
+- Audio: free, properly licensed (CC0 or attribution recorded) music and SFX only. Never autoplay; first start requires a user gesture; mute state persisted; fade in/out.
+- Navbar: transparent, glass on scroll, brand "Christmas Wonderland", links Home / Wonderland / Christmas Tree / Gifts / Santa / Wishes (+ Countdown), sound toggle, snow control, responsive mobile menu. Must not obstruct the scene. Active-section highlighting.
+
+## 7. ASSET POLICY
+
+- Prefer CC0 / CC-BY sources (e.g. Quaternius, Kenney, Poly Pizza, Sketchfab with downloadable CC license). Verify the license on the actual page before use.
+- Maintain `public/CREDITS.md`: asset, author, source URL, license, modifications.
+- Every GLB must be loaded and visually verified in a test scene before integration. Optimize with gltf-transform (Draco or Meshopt, texture resize/KTX2 where practical).
+- Santa/reindeer: search for a licensed animated model first. If none is acceptable, build a stylized procedural/composed version with a defined quality bar (readable silhouette, beard, hat, suit, coat details, animated legs/arms). Plain boxes and spheres are not acceptable as final.
+- Procedural is preferred for snow, sparkles, stars, lights, atmosphere, and simple decorations.
+- If a needed asset cannot be obtained, say so and propose a procedural alternative. Never reference a model file that does not exist.
+
+## 8. PERFORMANCE BUDGETS (measure and report, don't guess)
+
+- 60 fps target on a mid laptop, ≥ 30 fps on a mid phone.
+- Initial JS (gzip) target ≤ 300 KB excluding three/R3F chunks; first meaningful UI paint fast with a loader while 3D streams in.
+- Total GLB payload per scene ≤ ~5 MB compressed; lazy-load below-the-fold scenes.
+- DPR cap (e.g. [1, 1.75] desktop, [1, 1.25] mobile), `PerformanceMonitor` for adaptive quality tiers (low/med/high) that scale snow count, post-processing, shadows, and DPR.
+- Limit real-time lights; bake or fake shadows; ≤ 3 post-processing effects, tuned conservatively.
+- Instancing for repeated objects (pines, ornaments, flakes). Dispose geometries/materials/textures on unmount.
+- Pause or throttle rendering when the tab is hidden or the canvas is offscreen.
+- Honor `prefers-reduced-motion` (reduced snow, no camera sweeps, no random fly-bys, no flashing).
+- WebGL-unavailable fallback: a styled static page (poster image/CSS snow) with all text content and working countdown and wishes.
+
+## 9. ACCESSIBILITY
+
+Keyboard alternatives for every 3D interaction (gifts, ornaments, houses, snow globe) via accessible HTML controls. Visible focus states, ARIA labels, semantic landmarks, skip link, alt text, readable overlays, no seizure-risk flashing, captions or text equivalents for any audio cues.
+
+## 10. FILE STRUCTURE
+
+Use the structure below unless you justify a better one in ARCHITECTURE.md.
+(keep your original tree: components/layout, sections, three, hooks, store, animations, assets, styles; add `lib/` for utils and `quality/` for tier configs; add `CreditS.md`, `ARCHITECTURE.md`, `README.md`.)
+
+## 11. PHASES WITH ACCEPTANCE CRITERIA
+
+Each phase ends with: run the project → test → fix → report → STOP.
+
+**Phase 1 — Foundation & Design** (no real 3D yet beyond a minimal Canvas shell proving the persistent-canvas setup)
+Do: repo inspection, skill loading (§1), ARCHITECTURE.md, design tokens, Tailwind config, fonts, layout, all 11 sections as polished responsive layouts with real copy, navbar + mobile menu, floating controls, Zustand store, Lenis, countdown (fully working), wishes UI (working text logic), reduced-motion and a11y base.
+Accept when: `npm run build` and `tsc --noEmit` pass with zero errors, zero console errors on load, nav anchors scroll correctly, countdown correct vs a reference date, layouts verified at 360/768/1280/1920 widths (screenshots), Lighthouse a11y ≥ 90.
+Report: completed, placeholders, risks, skill usage table, and the proposed Phase 2 asset list with candidate sources and licenses (not yet downloaded).
+
+**Phase 2 — Main 3D environment:** hero scene, tree, ornaments, gifts, ground, pines, sky, fog, lighting, camera, loading transition.
+**Phase 3 — Global magic:** global snow, sparkles, fireflies, glow, cursor trail, aurora, quality tiers.
+**Phase 4 — Interactions:** gift opening, tree decorator, snow globe, Santa + reindeer, village interactions, audio, wishes polish.
+**Phase 5 — Cinematic animation:** GSAP timelines, ScrollTrigger camera choreography, transitions, text reveals.
+**Phase 6 — Final quality:** responsive and device testing, performance pass vs budgets, a11y audit, WebGL fallback, console-clean, Vercel config (`vercel.json`, SPA fallback, caching headers for models/audio), README with run/deploy/credits.
+
+## 12. PHASE REPORT FORMAT (every phase)
+
+1. What was built (bullets). 2. How it was tested (commands, screenshots, devices/viewports). 3. Measured performance (fps, bundle sizes, asset sizes). 4. Skill usage table. 5. NOT DONE / PLACEHOLDER list. 6. Known issues and risks. 7. Proposed next-phase plan. Then wait.
+
+## 13. DEFINITION OF DONE (final)
+
+Premium look; immersive persistent 3D world; snow everywhere; decorated interactive tree; five gifts with the full opening sequence; recognizable Santa + reindeer + sleigh with the specified flight path; village; snow globe; magic effects; countdown; wishes; smooth scroll-driven transitions; responsive; budgets met; accessible; no console errors; no broken links or missing models; all assets licensed and credited.
+
+## START NOW
+Inspect the existing project and available skills, report what you found, then implement Phase 1 only.

@@ -1,0 +1,32 @@
+
+## Desktop 1920x1080, auto tier (MSAA on)
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1920x1080, 67 draw calls, 134076 triangles, 21 programs, 72 geometries, 6 textures
+   home     48.9 fps   p95  35.5 ms   worst   39.3 ms   frames>33ms: 30/294
+   tree     46.2 fps   p95  34.9 ms   worst   53.5 ms   frames>33ms: 20/278
+   gifts    57.7 fps   p95  31.3 ms   worst   38.7 ms   frames>33ms: 8/347
+   finale   57.4 fps   p95    31 ms   worst   56.4 ms   frames>33ms: 4/345
+
+## Desktop 1920x1080, auto tier, MSAA off
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1920x1080, 67 draw calls, 134076 triangles, 21 programs, 72 geometries, 6 textures
+   home     53.1 fps   p95  34.8 ms   worst   52.5 ms   frames>33ms: 40/319
+   tree     49.7 fps   p95  33.5 ms   worst   41.8 ms   frames>33ms: 17/299
+   gifts      59 fps   p95  31.5 ms   worst   57.1 ms   frames>33ms: 5/355
+   finale   57.1 fps   p95  32.1 ms   worst   36.2 ms   frames>33ms: 10/344
+
+## Laptop 1280x800, auto tier
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1280x800, 67 draw calls, 134076 triangles, 21 programs, 72 geometries, 6 textures
+   home     68.3 fps   p95  23.6 ms   worst   33.3 ms   frames>33ms: 0/410
+   tree     65.4 fps   p95  27.3 ms   worst   58.4 ms   frames>33ms: 4/394
+   gifts    79.1 fps   p95  19.7 ms   worst   56.6 ms   frames>33ms: 1/476
+   finale   75.9 fps   p95  16.1 ms   worst     40 ms   frames>33ms: 1/457
+
+## Phone 390x844 @3x, touch, auto tier + 4x CPU throttle
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 406x879, 67 draw calls, 84628 triangles, 21 programs, 72 geometries, 6 textures
+   home     49.7 fps   p95  45.2 ms   worst     64 ms   frames>33ms: 49/299
+   tree     56.1 fps   p95  43.2 ms   worst   61.2 ms   frames>33ms: 40/337
+   gifts    57.1 fps   p95  43.4 ms   worst   62.2 ms   frames>33ms: 41/343
+   finale   65.7 fps   p95  31.1 ms   worst   62.7 ms   frames>33ms: 14/395

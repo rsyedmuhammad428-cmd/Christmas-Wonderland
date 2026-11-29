@@ -1,0 +1,40 @@
+
+## Desktop 1920x1080, auto tier
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1920x1080, 67 draw calls, 134076 triangles, 21 programs, 72 geometries, 6 textures
+   home     47.3 fps   p95  34.6 ms   worst     43 ms   frames>33ms: 18/285
+   tree     38.7 fps   p95  34.5 ms   worst   56.8 ms   frames>33ms: 18/233
+   gifts    55.3 fps   p95  33.8 ms   worst     37 ms   frames>33ms: 26/333
+   finale   51.3 fps   p95  34.8 ms   worst   40.9 ms   frames>33ms: 37/308
+
+## Desktop 1920x1080, forced HIGH (DPR cap 1.75 on a 2x display)
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1.75, drawing buffer 3360x1890, 67 draw calls, 152756 triangles, 21 programs, 72 geometries, 6 textures
+   home     20.7 fps   p95    69 ms   worst   96.4 ms   frames>33ms: 122/125
+   tree     19.6 fps   p95  65.6 ms   worst   77.3 ms   frames>33ms: 118/118
+   gifts    33.9 fps   p95  53.3 ms   worst   80.7 ms   frames>33ms: 87/205
+   finale   21.9 fps   p95  62.1 ms   worst   89.3 ms   frames>33ms: 124/132
+
+## Laptop 1280x800, auto tier
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1280x800, 67 draw calls, 134076 triangles, 21 programs, 72 geometries, 6 textures
+   home     60.7 fps   p95    31 ms   worst   45.9 ms   frames>33ms: 3/367
+   tree       52 fps   p95  34.8 ms   worst   36.3 ms   frames>33ms: 43/312
+   gifts    60.7 fps   p95    28 ms   worst   35.2 ms   frames>33ms: 1/367
+   finale   60.5 fps   p95  31.1 ms   worst   48.7 ms   frames>33ms: 10/364
+
+## Phone 390x844 @3x, touch, auto tier
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 406x879, 67 draw calls, 84628 triangles, 21 programs, 72 geometries, 6 textures
+   home     98.7 fps   p95  14.8 ms   worst   35.2 ms   frames>33ms: 1/594
+   tree     92.3 fps   p95  14.7 ms   worst   26.9 ms   frames>33ms: 0/554
+   gifts    93.9 fps   p95  14.5 ms   worst   30.1 ms   frames>33ms: 0/564
+   finale   85.8 fps   p95  17.7 ms   worst   31.7 ms   frames>33ms: 0/516
+
+## Phone 390x844 @3x, touch, auto tier + 4x CPU throttle
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 406x879, 67 draw calls, 84628 triangles, 21 programs, 72 geometries, 6 textures
+   home     52.3 fps   p95  44.1 ms   worst   50.3 ms   frames>33ms: 43/314
+   tree     55.9 fps   p95  40.7 ms   worst   83.4 ms   frames>33ms: 27/336
+   gifts    52.8 fps   p95    46 ms   worst   55.3 ms   frames>33ms: 43/318
+   finale   63.9 fps   p95  31.1 ms   worst   51.7 ms   frames>33ms: 13/385

@@ -1,0 +1,234 @@
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────
+   Christmas Wonderland — design tokens
+   Palette is fixed by the brief (§4). Everything else derives
+   from it: no extra accent colours.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Colour */
+  --color-emerald-deep: #071a14;
+  --color-forest: #0f3d2e;
+  --color-xmas-red: #c62828;
+  --color-gold: #d4af72;
+  --color-snow: #f5f1e8;
+  --color-midnight: #13243a;
+  --color-warm: #ffdfa3;
+
+  /* Semantic aliases */
+  --color-ink: var(--color-snow);
+  --color-ink-muted: #cfd8cf; /* 11.9:1 on emerald-deep */
+  --color-surface: var(--color-emerald-deep);
+  --color-accent: var(--color-gold);
+
+  /* Type */
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+
+  /* Type scale — 1.333 (perfect fourth) from 1rem, display steps rounded */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.6875rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2.25rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 1.05;
+  --text-4xl: 4rem;
+  --text-4xl--line-height: 1;
+  --text-5xl: 5.5rem;
+  --text-5xl--line-height: 0.95;
+
+  /* Radii: hierarchy, not one radius everywhere */
+  --radius-pill: 999px;
+  --radius-panel: 1.25rem;
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+
+  /* Motion tokens (mirrored in src/animations/tokens.ts for GSAP) */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 600ms;
+}
+
+:root {
+  color-scheme: dark;
+  /* Spacing rhythm (8pt) for section-level spacing */
+  --space-section: clamp(5rem, 12vh, 9rem);
+  --nav-h: 4.25rem;
+
+  /* Glass card */
+  --glass-bg: rgba(7, 26, 20, 0.62);
+  --glass-bg-strong: rgba(7, 26, 20, 0.82);
+  --glass-border: rgba(212, 175, 114, 0.22);
+  --glass-blur: 14px;
+  --glass-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(245, 241, 232, 0.06);
+
+  /* Focus ring: warm light on any surface, 3:1+ against emerald and midnight */
+  --focus-ring: 0 0 0 2px var(--color-emerald-deep), 0 0 0 4px var(--color-warm);
+}
+
+html {
+  background: var(--color-emerald-deep);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis recommended base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-emerald-deep);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-control);
+}
+
+/* Anchor targets clear the fixed navbar */
+section[id] {
+  scroll-margin-top: var(--nav-h);
+}
+
+/* Declared with @utility (not plain classes) so responsive variants work: max-md:glass-strong, md:reading-scrim. */
+@utility glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+}
+@utility glass-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px));
+}
+/* Reading scrim: a soft, feathered dark field behind text that sits over the 3D scene.
+   Static (blur of a solid fill), so it costs nothing per frame. Contrast is verified
+   against the rendered scene (docs/perf). */
+@utility reading-scrim {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1.75rem -2.25rem;
+    z-index: -1;
+    border-radius: 2rem;
+    background: rgba(7, 26, 20, 0.72);
+    filter: blur(26px);
+    pointer-events: none;
+  }
+}
+
+@layer components {
+
+  /* Display type: Cormorant at light weight, tight tracking, optical feel */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .prose-measure {
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+
+
+  /* Gold hairline used only to mark the reading column, not as decoration */
+  .rule-gold {
+    height: 1px;
+    width: 3.5rem;
+    background: linear-gradient(90deg, var(--color-gold), transparent);
+  }
+}
+
+/* Hero intro start state (Hero.tsx animates out of it after first paint; never applied under reduced motion). */
+.hero-intro [data-hero='line'] {
+  transform: translateY(105%);
+}
+.hero-intro [data-hero='fade'] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+}
+
+/* Reduced motion: kill CSS motion globally; JS systems read the store flag */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── CSS snow (Phase 1 placeholder + permanent no-WebGL fallback) ── */
+.css-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.css-snow i {
+  position: absolute;
+  top: -2vh;
+  display: block;
+  border-radius: 50%;
+  background: var(--color-snow);
+  will-change: transform;
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  to {
+    transform: translate3d(var(--drift, 2vw), 105vh, 0);
+  }
+}
+
+/* Static poster: pre-load background and no-WebGL fallback.
+   --sky-* come from SKY_PRESETS in src/theme/tokens.ts via applyCssTokens(); the values here are first-paint fallbacks. */
+:root {
+  --sky-top: #0a1628;
+  --sky-mid: #0b2119;
+  --sky-bottom: #071a14;
+  --sky-glow: rgba(255, 223, 163, 0.16);
+}
+.poster-sky {
+  background:
+    radial-gradient(120% 70% at 50% 110%, var(--sky-glow), transparent 60%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%);
+  transition: background 0.6s var(--ease-out-soft);
+}

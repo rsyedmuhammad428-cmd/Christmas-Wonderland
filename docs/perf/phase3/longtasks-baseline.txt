@@ -1,0 +1,15 @@
+
+## Laptop 1280x800, no throttle
+   scene revealed at 2974 ms after navigation start
+   long tasks: 6, longest 960 ms, >200 ms: 3, blocking time (sum over 50 ms): 1732 ms
+   tasks (start:duration ms): 219:77  300:230  618:72  963:80  1264:960  2224:613
+
+## Desktop 1920x1080, no throttle
+   scene revealed at 1806 ms after navigation start
+   long tasks: 6, longest 369 ms, >200 ms: 2, blocking time (sum over 50 ms): 918 ms
+   tasks (start:duration ms): 171:99  294:369  796:112  922:113  1166:348  1515:177
+
+## Phone 390x844@3x, 4x CPU throttle
+   scene revealed at 6954 ms after navigation start
+   long tasks: 13, longest 2161 ms, >200 ms: 8, blocking time (sum over 50 ms): 4993 ms
+   tasks (start:duration ms): 126:513  650:2161  2812:212  3141:174  3348:297  3655:207  4285:62  4496:415  5154:1126  6281:279  6707:66  6774:63  6838:68

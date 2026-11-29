@@ -1,0 +1,28 @@
+## Desktop 1920x1080, auto tier (MSAA on)
+   busy-loop 93 ms (throttle check)
+   home     58.5 fps   p95  32.9 ms   worst   47.9 ms   frames>33ms: 14/352   level medium@1x
+   tree     59.8 fps   p95  31.9 ms   worst   67.6 ms   frames>33ms: 10/359   level medium@1x
+   gifts    66.2 fps   p95  31.7 ms   worst   52.6 ms   frames>33ms: 9/398   level medium@1x
+   finale   57.3 fps   p95  31.6 ms   worst   43.8 ms   frames>33ms: 7/345   level medium@1x
+   adaptive log: 3238ms start → medium @ 1x
+## Laptop 1280x800, auto tier
+   busy-loop 114 ms (throttle check)
+   home     84.1 fps   p95  24.9 ms   worst   45.7 ms   frames>33ms: 2/506   level medium@1x
+   tree     78.8 fps   p95  27.4 ms   worst   33.9 ms   frames>33ms: 2/474   level medium@1x
+   gifts    96.1 fps   p95  13.9 ms   worst     29 ms   frames>33ms: 0/578   level medium@1x
+   finale   87.5 fps   p95  26.4 ms   worst   33.4 ms   frames>33ms: 1/526   level medium@1x
+   adaptive log: 3159ms start → medium @ 1x
+## Phone 390x844 @3x, touch, auto tier
+   busy-loop 104 ms (throttle check)
+   home    161.2 fps   p95   7.9 ms   worst   11.3 ms   frames>33ms: 0/968   level low@1x
+   tree    156.2 fps   p95   8.8 ms   worst   13.5 ms   frames>33ms: 0/939   level low@1x
+   gifts     156 fps   p95   8.2 ms   worst   14.1 ms   frames>33ms: 0/937   level low@1x
+   finale    160 fps   p95   8.4 ms   worst   12.7 ms   frames>33ms: 0/962   level low@1x
+   adaptive log: 2703ms start → low @ 1x
+## Phone 390x844 @3x, touch, auto tier + 4x CPU throttle
+   busy-loop 429 ms (throttle check)
+   home    104.4 fps   p95  31.8 ms   worst   34.2 ms   frames>33ms: 3/628   level low@1x
+   tree     87.5 fps   p95    32 ms   worst     38 ms   frames>33ms: 15/525   level low@1x
+   gifts    77.8 fps   p95  32.1 ms   worst   33.8 ms   frames>33ms: 5/468   level low@1x
+   finale   58.5 fps   p95  32.6 ms   worst   34.9 ms   frames>33ms: 7/352   level low@1x
+   adaptive log: 7056ms start → low @ 1x

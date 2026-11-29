@@ -1,0 +1,81 @@
+import Lenis from 'lenis'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+let lenis: Lenis | null = null
+let tick: ((time: number) => void) | null = null
+
+/**
+ * Single RAF source: GSAP's ticker drives Lenis (and, from inside the canvas, R3F).
+ * Lenis notifies ScrollTrigger on every scroll so triggers never lag a frame.
+ */
+export function startSmoothScroll(reducedMotion: boolean): Lenis {
+  stopSmoothScroll()
+  lenis = new Lenis({
+    lerp: reducedMotion ? 1 : 0.1,
+    smoothWheel: !reducedMotion,
+    anchors: false, // anchors are handled by scrollToSection for the navbar offset + focus
+  })
+  lenis.on('scroll', ScrollTrigger.update)
+  tick = (time: number) => lenis?.raf(time * 1000)
+  gsap.ticker.add(tick)
+  gsap.ticker.lagSmoothing(0)
+  return lenis
+}
+
+export function stopSmoothScroll() {
+  if (tick) gsap.ticker.remove(tick)
+  lenis?.destroy()
+  lenis = null
+  tick = null
+}
+
+export function getLenis() {
+  return lenis
+}
+
+function navOffsetPx(): number {
+  const root = document.documentElement
+  const rem = parseFloat(getComputedStyle(root).getPropertyValue('--nav-h')) || 4.25
+  return rem * parseFloat(getComputedStyle(root).fontSize)
+}
+
+/** Scroll to a section and move keyboard focus to its heading (focus follows the jump). */
+export function scrollToSection(id: string, opts: { immediate?: boolean } = {}) {
+  const el = document.getElementById(id)
+  if (!el) {
+    // Sections below the fold mount progressively after first paint (App.tsx). A click that arrives
+    // before its target exists waits for it (up to 6 s) instead of being silently dropped.
+    const started = performance.now()
+    const retry = () => {
+      if (document.getElementById(id)) scrollToSection(id, opts)
+      else if (performance.now() - started < 6000) requestAnimationFrame(retry)
+    }
+    requestAnimationFrame(retry)
+    return
+  }
+  const offset = id === 'home' ? 0 : -navOffsetPx() + 1
+  const focus = () => {
+    const target = el.querySelector<HTMLElement>('h1, h2') ?? el
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+    target.focus({ preventScroll: true })
+  }
+  if (lenis) {
+    // Sections mount progressively, and Lenis re-measures the page asynchronously; refresh its limits
+    // first, or a scroll right after a mount gets clamped to the old, shorter page (found in Phase 3 tests).
+    lenis.resize()
+    // Lenis already honours the section's CSS scroll-margin-top (= --nav-h), so no extra offset here.
+    lenis.scrollTo(id === 'home' ? 0 : el, {
+      immediate: opts.immediate,
+      duration: 1.4,
+      onComplete: focus,
+    })
+  } else {
+    const top = el.getBoundingClientRect().top + window.scrollY + offset
+    window.scrollTo({ top, behavior: opts.immediate ? 'auto' : 'smooth' })
+    focus()
+  }
+  history.replaceState(null, '', `#${id}`)
+}

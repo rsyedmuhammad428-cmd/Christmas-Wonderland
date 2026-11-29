@@ -1,0 +1,18 @@
+
+## Desktop 1920x1080, auto tier (MSAA on)
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1920x1080, 1 draw calls, 1 triangles, 26 programs, 41 geometries, 17 textures
+   home     66.6 fps   p95  31.3 ms   worst   33.2 ms   frames>33ms: 0/401   level medium@1x
+   tree     65.2 fps   p95  31.1 ms   worst   33.9 ms   frames>33ms: 4/393   level medium@1x
+   gifts    62.2 fps   p95  31.8 ms   worst   33.2 ms   frames>33ms: 0/374   level medium@1x
+   finale   70.1 fps   p95  29.4 ms   worst   47.6 ms   frames>33ms: 2/422   level medium@1x
+   adaptive log: 2285ms start → medium @ 1x
+
+## Laptop 1280x800, auto tier
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1280x800, 1 draw calls, 1 triangles, 26 programs, 41 geometries, 17 textures
+   home    112.4 fps   p95  11.2 ms   worst   13.3 ms   frames>33ms: 0/675   level medium@1x
+   tree    108.4 fps   p95    12 ms   worst   40.8 ms   frames>33ms: 1/652   level medium@1x
+   gifts   111.9 fps   p95  10.9 ms   worst   15.8 ms   frames>33ms: 0/672   level medium@1x
+   finale  124.3 fps   p95    11 ms   worst     41 ms   frames>33ms: 1/748   level medium@1x
+   adaptive log: 2467ms start → medium @ 1x

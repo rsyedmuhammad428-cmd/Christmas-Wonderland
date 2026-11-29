@@ -1,0 +1,9 @@
+Laptop 1280x800, no throttle	 long tasks: 13, longest 332 ms, >200 ms: 1, blocking time (sum over 50 ms): 812 ms
+Desktop 1920x1080, no throttle	 long tasks: 15, longest 160 ms, >200 ms: 0, blocking time (sum over 50 ms): 615 ms
+Phone 390x844@3x, 4x CPU throttle	 long tasks: 32, longest 606 ms, >200 ms: 9, blocking time (sum over 50 ms): 3620 ms
+Laptop 1280x800, no throttle	 long tasks: 14, longest 323 ms, >200 ms: 1, blocking time (sum over 50 ms): 707 ms
+Desktop 1920x1080, no throttle	 long tasks: 15, longest 343 ms, >200 ms: 1, blocking time (sum over 50 ms): 975 ms
+Phone 390x844@3x, 4x CPU throttle	 long tasks: 47, longest 1324 ms, >200 ms: 12, blocking time (sum over 50 ms): 5896 ms
+Laptop 1280x800, no throttle	 long tasks: 13, longest 275 ms, >200 ms: 2, blocking time (sum over 50 ms): 956 ms
+Desktop 1920x1080, no throttle	 long tasks: 15, longest 180 ms, >200 ms: 0, blocking time (sum over 50 ms): 609 ms
+Phone 390x844@3x, 4x CPU throttle	 long tasks: 26, longest 763 ms, >200 ms: 7, blocking time (sum over 50 ms): 3528 ms

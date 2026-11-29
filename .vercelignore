@@ -1,0 +1,8 @@
+# Vercel builds from source (vercel.json → npm run build). Upload only what the build needs.
+node_modules
+dist
+docs
+.claude
+*.local
+.env*
+.vercel

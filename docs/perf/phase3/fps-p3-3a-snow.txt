@@ -1,0 +1,27 @@
+
+## Desktop 1920x1080, auto tier (MSAA on)
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1920x1080, 38 draw calls, 129916 triangles, 19 programs, 37 geometries, 3 textures
+   home     48.5 fps   p95  24.1 ms   worst   36.9 ms   frames>33ms: 1/292   level medium@1x
+   tree     41.1 fps   p95    27 ms   worst  118.9 ms   frames>33ms: 5/247   level medium@1x
+   gifts    70.2 fps   p95  23.7 ms   worst   40.8 ms   frames>33ms: 2/423   level low@1x
+   finale   47.1 fps   p95  24.2 ms   worst   39.4 ms   frames>33ms: 10/283   level low@1x
+   adaptive log: 2976ms start → medium @ 1x | 34389ms decline (46 fps) → low @ 1x
+
+## Laptop 1280x800, auto tier
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1280x800, 38 draw calls, 129916 triangles, 19 programs, 37 geometries, 3 textures
+   home     72.5 fps   p95  15.9 ms   worst   31.3 ms   frames>33ms: 0/437   level medium@1x
+   tree     66.4 fps   p95    30 ms   worst   62.4 ms   frames>33ms: 2/400   level medium@1x
+   gifts    75.8 fps   p95  15.5 ms   worst   31.9 ms   frames>33ms: 0/457   level medium@1x
+   finale   76.1 fps   p95    16 ms   worst   32.9 ms   frames>33ms: 0/459   level medium@1x
+   adaptive log: 3359ms start → medium @ 1x
+
+## Phone 390x844 @3x, touch, auto tier + 4x CPU throttle
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 390x844, 37 draw calls, 80468 triangles, 19 programs, 36 geometries, 3 textures
+   home     63.7 fps   p95  32.6 ms   worst   34.6 ms   frames>33ms: 13/383   level low@1x
+   tree     61.8 fps   p95  33.5 ms   worst   34.5 ms   frames>33ms: 20/373   level low@1x
+   gifts   101.3 fps   p95  29.8 ms   worst   35.3 ms   frames>33ms: 4/609   level low@1x
+   finale   89.7 fps   p95    32 ms   worst   37.7 ms   frames>33ms: 4/541   level low@1x
+   adaptive log: 5902ms start → low @ 1x

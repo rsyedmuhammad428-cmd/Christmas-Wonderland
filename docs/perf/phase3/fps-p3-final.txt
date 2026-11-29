@@ -1,0 +1,54 @@
+
+## Desktop 1920x1080, auto tier (MSAA on)
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)   busy-loop 62 ms (throttle check)
+   pixelRatio 1, drawing buffer 1920x1080, 1 draw calls, 1 triangles, 26 programs, 41 geometries, 17 textures
+   home     67.8 fps   p95  30.9 ms   worst     48 ms   frames>33ms: 2/409   level medium@1x
+   tree       63 fps   p95  31.6 ms   worst   34.3 ms   frames>33ms: 3/380   level medium@1x
+   gifts    61.2 fps   p95    32 ms   worst   34.5 ms   frames>33ms: 5/369   level medium@1x
+   finale     70 fps   p95  29.7 ms   worst   45.5 ms   frames>33ms: 1/422   level medium@1x
+   adaptive log: 2462ms start → medium @ 1x
+
+## Desktop 1920x1080, auto tier, MSAA off
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)   busy-loop 70 ms (throttle check)
+   pixelRatio 1, drawing buffer 1920x1080, 1 draw calls, 1 triangles, 26 programs, 41 geometries, 17 textures
+   home     58.8 fps   p95  33.1 ms   worst   34.6 ms   frames>33ms: 14/354   level medium@1x
+   tree     59.1 fps   p95  32.9 ms   worst   37.1 ms   frames>33ms: 10/357   level medium@1x
+   gifts    59.5 fps   p95  32.6 ms   worst   34.6 ms   frames>33ms: 4/359   level medium@1x
+   finale   67.6 fps   p95  30.7 ms   worst   32.8 ms   frames>33ms: 0/408   level medium@1x
+   adaptive log: 2873ms start → medium @ 1x
+
+## Desktop 1920x1080, forced HIGH (DPR cap 1.75 on a 2x display)
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)   busy-loop 75 ms (throttle check)
+   pixelRatio 1.5, drawing buffer 2880x1620, 1 draw calls, 1 triangles, 28 programs, 41 geometries, 19 textures
+   home     32.9 fps   p95  34.5 ms   worst 2766.7 ms   frames>33ms: 10/198   level high@1.5x
+   tree     28.3 fps   p95  29.6 ms   worst 1871.8 ms   frames>33ms: 3/187   level medium@1.25x
+   gifts    60.5 fps   p95  32.5 ms   worst   35.8 ms   frames>33ms: 5/365   level medium@1x
+   finale     67 fps   p95  28.3 ms   worst   32.6 ms   frames>33ms: 0/404   level medium@1x
+   adaptive log: 2823ms start → high @ 1.5x | 28149ms decline (31 fps) → high @ 1.25x | 35329ms decline (31 fps) → medium @ 1.25x | 42135ms decline (44 fps) → medium @ 1x
+
+## Laptop 1280x800, auto tier
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)   busy-loop 87 ms (throttle check)
+   pixelRatio 1, drawing buffer 1280x800, 1 draw calls, 1 triangles, 26 programs, 41 geometries, 17 textures
+   home    108.7 fps   p95  12.9 ms   worst   45.6 ms   frames>33ms: 1/654   level medium@1x
+   tree    101.6 fps   p95  15.6 ms   worst     34 ms   frames>33ms: 1/611   level medium@1x
+   gifts   111.6 fps   p95  11.2 ms   worst   28.5 ms   frames>33ms: 0/671   level medium@1x
+   finale   79.6 fps   p95    28 ms   worst  342.9 ms   frames>33ms: 7/479   level medium@1x
+   adaptive log: 2384ms start → medium @ 1x
+
+## Phone 390x844 @3x, touch, auto tier
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)   busy-loop 100 ms (throttle check)
+   pixelRatio 1, drawing buffer 390x844, 38 draw calls, 80612 triangles, 22 programs, 37 geometries, 3 textures
+   home    159.7 fps   p95     8 ms   worst   13.1 ms   frames>33ms: 0/958   level low@1x
+   tree    155.1 fps   p95   8.7 ms   worst   15.4 ms   frames>33ms: 0/932   level low@1x
+   gifts   169.3 fps   p95   7.8 ms   worst   14.2 ms   frames>33ms: 0/1018   level low@1x
+   finale  156.7 fps   p95   9.5 ms   worst   26.1 ms   frames>33ms: 0/941   level low@1x
+   adaptive log: 3616ms start → low @ 1x
+
+## Phone 390x844 @3x, touch, auto tier + 4x CPU throttle
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)   busy-loop 357 ms (throttle check)
+   pixelRatio 1, drawing buffer 390x844, 38 draw calls, 80612 triangles, 22 programs, 37 geometries, 3 textures
+   home       64 fps   p95    33 ms   worst   35.2 ms   frames>33ms: 11/385   level low@1x
+   tree     61.1 fps   p95  32.9 ms   worst   34.6 ms   frames>33ms: 11/368   level low@1x
+   gifts    61.1 fps   p95  32.7 ms   worst   34.5 ms   frames>33ms: 5/367   level low@1x
+   finale     64 fps   p95  32.7 ms   worst   34.4 ms   frames>33ms: 10/385   level low@1x
+   adaptive log: 5116ms start → low @ 1x

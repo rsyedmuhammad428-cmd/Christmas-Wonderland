@@ -1,0 +1,27 @@
+
+## Desktop 1920x1080, auto tier (MSAA on)
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1920x1080, 1 draw calls, 1 triangles, 22 programs, 40 geometries, 5 textures
+   home     24.3 fps   p95  33.9 ms   worst 3638.6 ms   frames>33ms: 8/146   level low@1x
+   tree     46.6 fps   p95  34.8 ms   worst   52.4 ms   frames>33ms: 23/280   level low@0.85x
+   gifts    58.1 fps   p95  27.3 ms   worst   43.7 ms   frames>33ms: 14/349   level low@0.85x
+   finale   50.3 fps   p95  31.5 ms   worst   34.9 ms   frames>33ms: 5/303   level low@0.85x
+   adaptive log: 1953ms start → medium @ 1x | 14625ms decline (34 fps) → low @ 1x | 25441ms decline (41 fps) → low @ 0.85x
+
+## Laptop 1280x800, auto tier
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 1280x800, 1 draw calls, 1 triangles, 25 programs, 40 geometries, 17 textures
+   home     68.5 fps   p95    31 ms   worst   42.1 ms   frames>33ms: 8/412   level medium@1x
+   tree     47.8 fps   p95  38.9 ms   worst  100.3 ms   frames>33ms: 29/287   level medium@1x
+   gifts    56.5 fps   p95  32.5 ms   worst   59.4 ms   frames>33ms: 9/340   level medium@1x
+   finale   48.4 fps   p95  48.6 ms   worst   79.5 ms   frames>33ms: 36/291   level medium@1x
+   adaptive log: 3854ms start → medium @ 1x
+
+## Phone 390x844 @3x, touch, auto tier + 4x CPU throttle
+   GPU: ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)
+   pixelRatio 1, drawing buffer 390x844, 38 draw calls, 80612 triangles, 21 programs, 37 geometries, 3 textures
+   home    109.7 fps   p95    11 ms   worst   16.6 ms   frames>33ms: 0/659   level low@1x
+   tree    108.7 fps   p95  11.3 ms   worst   16.4 ms   frames>33ms: 0/652   level low@1x
+   gifts   208.3 fps   p95  10.2 ms   worst   38.9 ms   frames>33ms: 1/1251   level low@1x
+   finale    120 fps   p95  10.7 ms   worst   14.7 ms   frames>33ms: 0/722   level low@1x
+   adaptive log: 3047ms start → low @ 1x
