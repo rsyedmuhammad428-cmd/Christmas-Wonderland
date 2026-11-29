@@ -14,6 +14,8 @@ export type GiftPhase = 'closed' | 'opening' | 'open'
 export interface CameraFocus {
   pos: [number, number, number]
   look: [number, number, number]
+  /** What the close-up is for (labels the Skip button). */
+  kind?: 'gift' | 'globe'
 }
 
 export interface Ornament {
@@ -85,6 +87,8 @@ interface RuntimeSlice {
   santaFlying: boolean
   /** Cottage whose door was knocked on (village message), shared by the 3D village and the HTML list. */
   openCottage: string | null
+  /** Bumped by the Skip button / Escape: the running cinematic jumps to its end. */
+  skipRequest: number
 }
 
 interface Actions {
@@ -128,6 +132,7 @@ interface Actions {
   spinTree: (delta: number) => void
   setSantaFlying: (v: boolean) => void
   setOpenCottage: (id: string | null) => void
+  requestSkip: () => void
 }
 
 export type WonderState = SettingsSlice & RuntimeSlice & Actions
@@ -187,6 +192,7 @@ export const useWonderStore = create<WonderState>()(
         treeSpin: 0,
         santaFlying: false,
         openCottage: null,
+        skipRequest: 0,
 
         setWebglActive: (webglActive) => set({ webglActive }),
         setSceneReady: (sceneReady) => set({ sceneReady }),
@@ -205,6 +211,7 @@ export const useWonderStore = create<WonderState>()(
         showGiftCard: (giftCard) => set({ giftCard }),
         setCameraFocus: (cameraFocus) => set({ cameraFocus }),
         setOpenCottage: (openCottage) => set({ openCottage }),
+        requestSkip: () => set((s) => ({ skipRequest: s.skipRequest + 1 })),
         setSantaFlying: (santaFlying) => set({ santaFlying }),
         spinTree: (delta) => set((s) => ({ treeSpin: s.treeSpin + delta })),
         requestWrapAll: () => set((s) => ({ wrapRequest: s.wrapRequest + 1, giftCard: null, cameraFocus: null })),

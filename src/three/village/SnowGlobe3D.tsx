@@ -7,7 +7,6 @@ import { blocksScene, setSceneCursor, wasSceneDrag } from '../../lib/scenePointe
 import { emitScene } from '../../lib/sceneEvents'
 import { triggerBurst } from '../effects/MagicBurst'
 import { groundHeight } from '../env/Terrain'
-import { gold } from '../lib/materials'
 import { rng } from '../lib/procedural'
 
 /** Where the globe stands (keep in sync with the 'snowglobe' shot in lib/choreography.ts). */
@@ -99,7 +98,7 @@ function Miniature() {
       {[0, 1, 2].map((i) => (
         <mesh key={i} position-y={0.07 + i * 0.055}>
           <coneGeometry args={[0.07 - i * 0.017, 0.09, 7]} />
-          <meshLambertMaterial color={['#0F4A36', '#155C43', '#1D6B4E'][i]} flatShading />
+          <meshLambertMaterial color={['#0F4A36', '#155C43', '#1D6B4E'][i]} emissive={['#0A3424', '#0E3F2E', '#145036'][i]} flatShading />
         </mesh>
       ))}
       <mesh position-y={0.235}>
@@ -110,10 +109,10 @@ function Miniature() {
         <group key={i} position={[c.x, 0, c.z]} rotation-y={c.rot}>
           <mesh position-y={0.04}>
             <boxGeometry args={[0.12, 0.08, 0.09]} />
-            <meshLambertMaterial color={c.color} />
+            <meshLambertMaterial color={c.color} emissive={c.color} emissiveIntensity={0.45} />
           </mesh>
           <mesh geometry={roofGeo} position-y={0.08}>
-            <meshLambertMaterial color="#EEF2F8" />
+            <meshLambertMaterial color="#EEF2F8" emissive="#6A7486" />
           </mesh>
           {/* Lit window (bright enough for bloom) */}
           <mesh position={[0, 0.04, 0.0455]}>
@@ -213,8 +212,13 @@ export function SnowGlobe3D() {
       tl?.kill()
       st.lockInteraction()
       emitScene('globe:shake')
+      // Centre of the glass sphere (the group origin is the bottom of the base).
       g.getWorldPosition(centre)
+      centre.y += BASE_H + R * 0.94
+      let released = false
       const release = () => {
+        if (released) return
+        released = true
         const s2 = useWonderStore.getState()
         s2.setCameraFocus(null)
         if (s2.interactionLocks > 0) s2.unlockInteraction()
@@ -225,9 +229,11 @@ export function SnowGlobe3D() {
         return
       }
       dir.set(camera.position.x - centre.x, 0, camera.position.z - centre.z).normalize()
+      // Whole globe in frame, slightly from above so the miniature village is visible.
       st.setCameraFocus({
-        pos: [centre.x + dir.x * 2.1, centre.y + 0.35, centre.z + dir.z * 2.1],
-        look: [centre.x, centre.y - 0.05, centre.z],
+        pos: [centre.x + dir.x * 2.7, centre.y + 0.75, centre.z + dir.z * 2.7],
+        look: [centre.x, centre.y - 0.15, centre.z],
+        kind: 'globe',
       })
       const wobble = (z: number) => ({ z, duration: 0.09, ease: 'sine.inOut' })
       tl = gsap.timeline({ onComplete: release })
@@ -238,7 +244,7 @@ export function SnowGlobe3D() {
         .to(g.rotation, wobble(0.1))
         .to(g.rotation, { z: 0, duration: 0.25, ease: 'power2.out' })
         .to(agit.current, { v: 1, duration: 0.3, ease: 'power2.out' }, 0.05)
-        .call(() => triggerBurst(centre.clone().add(new THREE.Vector3(0, R * 0.9, 0)), 0.3), undefined, 0.35)
+        .call(() => triggerBurst(centre.clone().add(new THREE.Vector3(0, -R * 0.15, 0)), 0.12), undefined, 0.35)
         .to(inn.rotation, { y: `+=${Math.PI * 0.6}`, duration: 3.2, ease: 'sine.inOut' }, 0.2)
         .to(agit.current, { v: 0, duration: 3.6, ease: 'sine.inOut' }, 1.1)
     }
@@ -246,8 +252,16 @@ export function SnowGlobe3D() {
       (s) => s.globeShakeRequest,
       () => play(),
     )
+    // Skip button / Escape: jump to the end (snow settled, camera released).
+    const unsubSkip = useWonderStore.subscribe(
+      (s) => s.skipRequest,
+      () => {
+        if (tl?.isActive()) tl.progress(1)
+      },
+    )
     return () => {
       unsub()
+      unsubSkip()
       tl?.kill()
     }
   }, [camera])
@@ -267,18 +281,23 @@ export function SnowGlobe3D() {
     <group ref={root} name="snow-globe" position={[GLOBE_POS.x, y0, GLOBE_POS.z]} onPointerOver={onOver} onPointerOut={() => setSceneCursor(false)} onClick={onClick}>
       {/* Tree stump with a snow cap */}
       <mesh position-y={STUMP_H / 2}>
-        <cylinderGeometry args={[0.42, 0.5, STUMP_H, 18]} />
-        {/* Faint warm emissive: the moon lights it from behind, and adding a light would recompile every material. */}
-        <meshLambertMaterial color="#7A5537" emissive="#2A170C" />
+        <cylinderGeometry args={[0.42, 0.52, STUMP_H, 9]} />
+        {/* Faceted bark with a faint warm emissive: the moon lights it from behind, and adding a light would recompile every material. */}
+        <meshLambertMaterial color="#8A6142" emissive="#3A2414" flatShading />
       </mesh>
       <mesh position-y={STUMP_H + 0.012}>
         <cylinderGeometry args={[0.45, 0.43, 0.04, 18]} />
         <meshLambertMaterial color="#EEF2F8" />
       </mesh>
       <group ref={globe} position-y={STUMP_H}>
-        {/* Gold base */}
+        {/* Carved wooden base with a gold ring. No environment reflection here: on this
+            shape the reflection cube's light panels showed up as floating bright rectangles. */}
         <mesh geometry={baseGeo}>
-          <meshPhongMaterial color="#B8904E" {...gold()} />
+          <meshPhongMaterial color="#4A2C1C" emissive="#1A0E08" specular="#6B4A30" shininess={30} />
+        </mesh>
+        <mesh position-y={BASE_H * 0.55} rotation-x={Math.PI / 2}>
+          <torusGeometry args={[0.455, 0.018, 8, 48]} />
+          <meshPhongMaterial color="#D4AF72" emissive="#3A2A10" specular="#FFE2A8" shininess={80} />
         </mesh>
         <group position-y={BASE_H + R * 0.94}>
           <group ref={inner}>

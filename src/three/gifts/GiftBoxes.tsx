@@ -208,6 +208,7 @@ function GiftDirector() {
       useWonderStore.getState().setCameraFocus({
         pos: [tmp.x + dir.x * dist, 1.55 + h.height, tmp.z + dir.z * dist],
         look: [tmp.x, h.height * 0.6 - 0.8, tmp.z],
+        kind: 'gift',
       })
     }
 
@@ -318,6 +319,13 @@ function GiftDirector() {
         if (req) play(req.id)
       },
     )
+    // Skip button / Escape: finish the opening at once (the message card appears).
+    const unsubSkip = useWonderStore.subscribe(
+      (s) => s.skipRequest,
+      () => {
+        for (const tl of timelines.current.values()) if (tl.isActive()) tl.progress(1)
+      },
+    )
     const unsubWrap = useWonderStore.subscribe(
       (s) => s.wrapRequest,
       () => wrapAll(),
@@ -335,6 +343,7 @@ function GiftDirector() {
     )
     return () => {
       unsubOpen()
+      unsubSkip()
       unsubWrap()
       unsubCard()
       for (const tl of timelines.current.values()) tl.kill()

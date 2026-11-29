@@ -2,6 +2,7 @@ import { Component, useEffect, useRef, useState, type ComponentType, type ReactN
 import { Navbar } from './components/layout/Navbar'
 import { ControlsPanel } from './components/layout/ControlsPanel'
 import { GiftCard } from './components/layout/GiftCard'
+import { SkipButton } from './components/layout/SkipButton'
 import { SceneGestures } from './components/layout/SceneGestures'
 import { CssSnow } from './components/layout/CssSnow'
 import { Hero } from './sections/Hero'
@@ -224,6 +225,7 @@ export default function App() {
       {sectionsReady && <Footer />}
       <ControlsPanel />
       <GiftCard />
+      <SkipButton />
       {webgl && <SceneGestures />}
     </>
   )
