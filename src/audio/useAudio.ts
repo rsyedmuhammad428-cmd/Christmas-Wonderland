@@ -50,15 +50,16 @@ export function useAudio() {
       (s) => s.activeSection,
       (sec) => audio.setLevel(CHOREOGRAPHY[sec].music),
     )
-    // Settings remembered as "on": wait for the first real interaction.
-    const firstGesture = () => {
+    // Mobile browsers only unlock audio on a real activation: touchend/pointerup/click, not the
+    // pointerdown that starts a scroll. So listen to all of them, and keep listening until the context
+    // is actually running: a remembered "on", or an iOS interruption, then recovers on the next tap.
+    const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'] as const
+    const unlock = () => {
       const s = st()
-      if (s.musicOn || s.sfxOn) apply()
-      window.removeEventListener('pointerdown', firstGesture)
-      window.removeEventListener('keydown', firstGesture)
+      if (!(s.musicOn || s.sfxOn)) return
+      if (!audio.running) apply()
     }
-    window.addEventListener('pointerdown', firstGesture)
-    window.addEventListener('keydown', firstGesture)
+    GESTURES.forEach((g) => window.addEventListener(g, unlock, { capture: true, passive: true }))
     const unsubEvents = onScene((e) => {
       const name = SFX[e]
       if (name && audio.started) audio.play(name)
@@ -68,8 +69,7 @@ export function useAudio() {
       unsubSfx()
       unsubSection()
       unsubEvents()
-      window.removeEventListener('pointerdown', firstGesture)
-      window.removeEventListener('keydown', firstGesture)
+      GESTURES.forEach((g) => window.removeEventListener(g, unlock, { capture: true }))
     }
   }, [])
 }

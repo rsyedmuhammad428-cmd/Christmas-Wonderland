@@ -52,6 +52,22 @@ const JINGLE_BELLS = {
 }
 
 const TUNES = [SILENT_NIGHT, JINGLE_BELLS]
+
+/** 0.1 s of 8 kHz mono silence (WAV), used only to unlock iOS media playback. */
+const SILENT_WAV = (() => {
+  const samples = 800
+  const buf = new ArrayBuffer(44 + samples)
+  const v = new DataView(buf)
+  const str = (o: number, t: string) => [...t].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)))
+  str(0, 'RIFF'); v.setUint32(4, 36 + samples, true); str(8, 'WAVE'); str(12, 'fmt ')
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true)
+  str(36, 'data'); v.setUint32(40, samples, true)
+  for (let i = 0; i < samples; i++) v.setUint8(44 + i, 128)
+  let bin = ''
+  new Uint8Array(buf).forEach((b) => (bin += String.fromCharCode(b)))
+  return 'data:audio/wav;base64,' + btoa(bin)
+})()
 const hz = (midi: number) => 440 * Math.pow(2, (midi - 69) / 12)
 
 export class AudioEngine {
@@ -96,8 +112,43 @@ export class AudioEngine {
       this.sfxBus.connect(this.reverb)
       document.addEventListener('visibilitychange', this.onVisibility)
     }
-    if (this.ctx.state === 'suspended' && document.visibilityState === 'visible') void this.ctx.resume()
+    this.unlockIosSession()
+    // 'interrupted' (iOS: a call, Siri, the lock screen) needs a resume too, not only 'suspended'.
+    if (this.ctx.state !== 'running' && document.visibilityState === 'visible') void this.ctx.resume().catch(() => {})
     return true
+  }
+
+  /** True once the browser actually lets the context make sound. */
+  get running() {
+    return this.ctx?.state === 'running'
+  }
+
+  private silentEl: HTMLAudioElement | null = null
+
+  /**
+   * iPhones mute Web Audio when the ring/silent switch is on, because a bare AudioContext uses the
+   * "ambient" audio session. Declaring a "playback" session (Safari 17+), or, on older iOS, keeping a
+   * silent <audio> element playing, moves the page to the media channel so the music is heard.
+   * Must run inside a user gesture.
+   */
+  private unlockIosSession() {
+    const nav = navigator as Navigator & { audioSession?: { type: string } }
+    if (nav.audioSession) {
+      try {
+        nav.audioSession.type = 'playback'
+      } catch {
+        /* unsupported value: ignore */
+      }
+      return
+    }
+    if (!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || !('ontouchend' in document)) return
+    if (!this.silentEl) {
+      this.silentEl = new Audio(SILENT_WAV)
+      this.silentEl.loop = true
+      this.silentEl.setAttribute('playsinline', '')
+      this.silentEl.setAttribute('aria-hidden', 'true')
+    }
+    if (this.silentEl.paused) void this.silentEl.play().catch(() => {})
   }
 
   get started() {
@@ -106,6 +157,7 @@ export class AudioEngine {
 
   setMusic(on: boolean) {
     this.musicOn = on
+    if (!this.musicOn && !this.sfxOn) this.silentEl?.pause()
     if (!this.ctx) return
     const t = this.ctx.currentTime
     const g = this.musicBus.gain
@@ -132,6 +184,7 @@ export class AudioEngine {
 
   setSfx(on: boolean) {
     this.sfxOn = on
+    if (!this.musicOn && !this.sfxOn) this.silentEl?.pause()
   }
 
   /** Section music level (0..1) from the choreography map; ramps smoothly. */
@@ -147,8 +200,14 @@ export class AudioEngine {
 
   private onVisibility = () => {
     if (!this.ctx) return
-    if (document.visibilityState === 'hidden') void this.ctx.suspend()
-    else if (this.musicOn || this.sfxOn) void this.ctx.resume()
+    if (document.visibilityState === 'hidden') {
+      void this.ctx.suspend()
+      this.silentEl?.pause()
+    } else if (this.musicOn || this.sfxOn) {
+      // May be refused without a gesture on mobile; useAudio retries on the next tap.
+      void this.ctx.resume().catch(() => {})
+      if (this.silentEl?.paused) void this.silentEl.play().catch(() => {})
+    }
   }
 
   /* ───────── music ───────── */
@@ -156,6 +215,12 @@ export class AudioEngine {
   private schedule() {
     const c = this.ctx
     if (!c || !this.musicOn) return
+    // After a stall (throttled timer, resumed context) never burst-play every missed note at once.
+    if (this.nextTime < c.currentTime - 0.05) {
+      const shift = c.currentTime + 0.05 - this.nextTime
+      this.nextTime += shift
+      this.nextBassTime += shift
+    }
     const horizon = c.currentTime + 0.25
     const tune = TUNES[this.tune]
     while (this.nextTime < horizon) {

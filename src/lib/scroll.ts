@@ -15,7 +15,12 @@ export function startSmoothScroll(reducedMotion: boolean): Lenis {
   stopSmoothScroll()
   lenis = new Lenis({
     lerp: reducedMotion ? 1 : 0.1,
-    smoothWheel: !reducedMotion,
+    // Wheel scrolling stays native. Lenis-smoothed wheel moves the page from the same main-thread
+    // frame as the 3D scene, so on mid-range PCs (measured: i5-6300U / HD 520, ~30% of frames > 33 ms
+    // while scrolling) every slow frame froze the page and scrolling looked like a slideshow.
+    // The browser's own wheel scrolling runs on the compositor and stays fluid whatever the 3D costs.
+    // Lenis still animates navbar jumps (scrollToSection) and feeds ScrollTrigger.
+    smoothWheel: false,
     anchors: false, // anchors are handled by scrollToSection for the navbar offset + focus
   })
   lenis.on('scroll', ScrollTrigger.update)
