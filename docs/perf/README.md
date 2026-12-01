@@ -151,3 +151,24 @@ Same device and method. Each feature was measured in the same session as idle vs
 **Payload:** initial JS 194.6 KB gzip; 3D chunk 334.9 KB gzip; reindeer GLB 204 KB (was 1.0 MB).
 
 Raw logs: `docs/perf/phase4/`.
+
+## Phase 5 (cinematic animation)
+
+Logs: `phase5/fps-p5.txt` (settled sections, same method as above), `phase5/contrast-p5.txt`.
+
+| Scenario | home | tree | gifts | finale | Phase 4 (same scenario) |
+|---|---|---|---|---|---|
+| Desktop 1920×1080, medium | 53.6 | 56.3 | 59.7 | 67.6 | 53.7 / 60 / 62.6 / 66.6 |
+| Laptop 1280×800, medium | 98.9 | 96.9 | 86.0 | 88.6 | 105.4 / 99.9 / 103 / 106.8 |
+| Phone 390×844 @3x, low | 123.1 | 129.7 | 139.4 | 130.3 | 182.8 / 176 / 235.7 / 194.7 |
+| Same + 4× CPU throttle | 100.4 | 102.0 | 109.0 | 82.9 | 55.5 / 48.4 / 102.5 / 84.4 |
+
+Settled sections cost the same as before: Phase 5 adds no per-frame work beyond reading 9 ScrollTrigger progress values. The machine's CPU check varied between runs (busy loop 54 → 114 ms on the unthrottled phone run), which explains the uneven phone rows in both directions.
+
+**Scrolling (new measurement):** a steady 1200 px/s scroll through the whole page at 1280×800, first visit:
+- With the Santa warm draw: 47–55 fps, and the worst frames are 83–116 ms (village first draw, GPU-side).
+- Without it (A/B build): 43–52 fps, plus a 133–183 ms stall when Santa first appears, in 3 of 3 runs.
+- The warm draw costs one 163–185 ms task during loading, before the reveal.
+
+Contrast: 290 text elements at 360/768/1280/1920, all pass AA (now including `#snowglobe`).
+

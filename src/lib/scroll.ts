@@ -1,11 +1,14 @@
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { setNavTarget } from './cameraPath'
+import { SECTION_IDS, type SectionId } from './sections'
 
 gsap.registerPlugin(ScrollTrigger)
 
 let lenis: Lenis | null = null
 let tick: ((time: number) => void) | null = null
+let navTimer = 0
 
 /**
  * Single RAF source: GSAP's ticker drives Lenis (and, from inside the canvas, R3F).
@@ -62,6 +65,19 @@ export function scrollToSection(id: string, opts: { immediate?: boolean } = {}) 
     return
   }
   const offset = id === 'home' ? 0 : -navOffsetPx() + 1
+  // The camera flies straight to the destination's shot during the jump (cameraPath.ts), instead of
+  // racing through every section in between. Cleared on arrival, with a timeout as a safety net in
+  // case the jump is interrupted (a wheel or touch scroll cancels Lenis' animation).
+  const isSection = (SECTION_IDS as readonly string[]).includes(id)
+  if (isSection && !opts.immediate) {
+    setNavTarget(id as SectionId)
+    clearTimeout(navTimer)
+    navTimer = window.setTimeout(() => setNavTarget(null), 2200)
+  }
+  const arrive = () => {
+    clearTimeout(navTimer)
+    setNavTarget(null)
+  }
   const focus = () => {
     const target = el.querySelector<HTMLElement>('h1, h2') ?? el
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
@@ -75,12 +91,16 @@ export function scrollToSection(id: string, opts: { immediate?: boolean } = {}) 
     lenis.scrollTo(id === 'home' ? 0 : el, {
       immediate: opts.immediate,
       duration: 1.4,
-      onComplete: focus,
+      onComplete: () => {
+        arrive()
+        focus()
+      },
     })
   } else {
     const top = el.getBoundingClientRect().top + window.scrollY + offset
     window.scrollTo({ top, behavior: opts.immediate ? 'auto' : 'smooth' })
     focus()
+    if (opts.immediate) arrive()
   }
   history.replaceState(null, '', `#${id}`)
 }

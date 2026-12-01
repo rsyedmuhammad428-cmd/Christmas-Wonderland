@@ -1,15 +1,20 @@
+import { useRef } from 'react'
 import { Button } from '../components/ui/Button'
 import { scrollToSection } from '../lib/scroll'
 import { useWonderStore } from '../store/useWonderStore'
+import { useReveal } from '../animations/useReveal'
 
 export function Finale() {
   const resetExperience = useWonderStore((s) => s.resetExperience)
+  const root = useRef<HTMLElement>(null)
+  useReveal(root)
   const again = () => {
     resetExperience()
     scrollToSection('home')
   }
   return (
     <section
+      ref={root}
       id="finale"
       aria-labelledby="finale-title"
       className="relative z-10 flex min-h-dvh flex-col items-center justify-end px-5 pb-[18vh] text-center sm:px-8"
@@ -19,12 +24,15 @@ export function Finale() {
         aria-hidden="true"
       />
       <div className="relative flex max-w-4xl flex-col items-center">
-        <h2 id="finale-title" className="display text-[clamp(2.4rem,6.5vw,5.25rem)] leading-[1.02] text-snow">
+        <h2 id="finale-title" data-reveal="heading" className="display text-[clamp(2.4rem,6.5vw,5.25rem)] leading-[1.02] text-snow">
           May Your Christmas Be Filled With Magic, Love &amp; Happiness.
         </h2>
-        <Button size="lg" className="mt-10" onClick={again}>
-          Experience the Magic Again
-        </Button>
+        {/* Wrapper carries the reveal: the Button's own CSS transform transition would fight GSAP's y. */}
+        <div className="mt-10" data-reveal="item">
+          <Button size="lg" onClick={again}>
+            Experience the Magic Again
+          </Button>
+        </div>
       </div>
     </section>
   )

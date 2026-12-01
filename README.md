@@ -2,7 +2,7 @@
 
 An immersive 3D Christmas world built with React, Three.js (React Three Fiber), GSAP and Lenis.
 
-**Status: Phase 4 (interactions).** Gift opening, tap-to-decorate and spin the tree, snow globe, Santa with four galloping reindeer, an interactive village, synthesized music and sound, polished wishes, and a dedicated phone layout ("3D stage + card"). Phase 5 (scroll-scrubbed cinematography) and Phase 6 (final QA) remain. Live: https://christmas-wonderland-nine.vercel.app. See `ARCHITECTURE.md`, measurements in `docs/perf/`, screenshots in `docs/screenshots/`.
+**Status: Phase 5 (cinematic animation).** Gift opening, tap-to-decorate and spin the tree, snow globe, Santa with four galloping reindeer, an interactive village, synthesized music and sound, polished wishes, a dedicated phone layout ("3D stage + card"), and now a scroll-scrubbed camera that moves between shots on a crane arc, line-by-line heading reveals and a hero hand-off. Phase 6 (final QA) remains. Live: https://christmas-wonderland-nine.vercel.app. See `ARCHITECTURE.md`, measurements in `docs/perf/`, screenshots in `docs/screenshots/`.
 
 URL options for testing: `?quality=low|medium|high` forces the startup tier (skips the GPU cap), `?adaptive=0` freezes adaptive quality, `?bloom=0` disables bloom, `?aa=0|1` forces canvas MSAA (low tier only), and `?debug` exposes the renderer and store for measurement scripts.
 

@@ -45,7 +45,7 @@ Santa, the sleigh, the reindeer and the hero/finale tree live in the **same scen
 
 ## 5. Scroll choreography map
 
-Source of truth: `src/lib/choreography.ts`. Phase 1 eases the camera toward the active section's shot with frame-rate-independent damping. Phase 5 replaces that with ScrollTrigger scrubbing between shots.
+Source of truth: `src/lib/choreography.ts`. Phases 1–4 eased the camera toward the active section's shot. Since Phase 5 the camera is scrubbed by scroll between these shots (see §17); `activeSection` still drives snow density, lighting, music and which interactions are live.
 
 | Section | Camera position | Target | Scene group | Snow density | Lighting | Music |
 |---|---|---|---|---|---|---|
@@ -88,7 +88,8 @@ gsap.ticker ─┬─> lenis.raf(time*1000) ──> lenis.on('scroll', ScrollTri
 - One `requestAnimationFrame` loop (GSAP's) drives smooth scroll, ScrollTrigger and the WebGL render, so they never drift a frame apart.
 - `gsap.ticker.lagSmoothing(0)` keeps Lenis and GSAP time in lockstep.
 - A hidden tab pauses the loop automatically, because the ticker rides rAF.
-- Reduced motion: Lenis runs with `lerp: 1` and no wheel smoothing (instant), and the camera cuts instead of sweeping.
+- Wheel scrolling is native (`smoothWheel: false`, since 2026-11-30). Lenis-smoothed wheel moved the page from the same main-thread frame as the 3D scene, so on the HD 520 test PC every slow frame froze the page. Native wheel scrolling runs on the compositor. Lenis still animates navbar jumps and feeds ScrollTrigger; the camera rig's damping smooths stepped wheel input instead.
+- Reduced motion: Lenis runs with `lerp: 1` (instant), and the camera cuts instead of sweeping.
 - Anchor navigation goes through `scrollToSection()`, which honours `scroll-margin-top: var(--nav-h)`, moves focus to the section heading and updates the URL hash.
 
 ## 8. GSAP + R3F rule
@@ -161,13 +162,13 @@ Text over 3D: every section's heading column has a `.reading-scrim` (blurred sol
 
 ```
 src/
-  animations/   motion tokens shared by GSAP (mirrors CSS tokens)
+  animations/   motion tokens shared by GSAP (mirrors CSS tokens), useReveal (Phase 5 text reveals)
   assets/       (empty until Phase 2: textures, audio)
   components/
     layout/     Navbar, ControlsPanel, CssSnow
     ui/         Button, Section, GlassPanel, StagePlaceholder
   hooks/        useGlobalEffects (Lenis, reduced motion, active section, sky), useCountdown
-  lib/          sections, choreography, countdown, wishes, scroll, webgl
+  lib/          sections, choreography, cameraPath (Phase 5), countdown, wishes, scroll, webgl
   quality/      tier configs
   sections/     Hero, Wonderland (+ snow globe), Magic, TreeDecorator, Gifts, Santa, Countdown, Wishes, Finale (+ Footer)
   store/        useWonderStore
@@ -175,7 +176,7 @@ src/
   theme/        tokens.ts (palette, sky, fog, light, aurora → CSS + 3D), tokens.check.ts
   three/
     SceneCanvas.tsx   persistent canvas, ticker driver, ready signal
-    rig/              CameraRig (shots, framing, parallax, intro dolly)
+    rig/              CameraRig (framed shots, scroll-scrubbed path + crane arc, parallax, intro dolly)
     env/              Sky (dome, stars, moon), Terrain (ground, pines, mountains), Lighting (+ Lightformer reflections)
     tree/             ChristmasTree, TreeBody, FairyLights, Ornaments, ornamentGeometry
     gifts/            GiftBoxes (+ giftHandles for Phase 4)
@@ -287,3 +288,26 @@ The gift holds an interaction lock until the card closes. Reduced motion shorten
 - The share and copy text includes the site link.
 
 **Phase 4 render-loop check:** a hidden tab renders 0 frames (gsap ticker → rAF). The canvas is fixed full-viewport, so it is never offscreen.
+
+## 17. Phase 5: cinematic animation
+
+**Scroll-scrubbed camera** (`lib/cameraPath.ts`, `three/rig/CameraRig.tsx`).
+- One ScrollTrigger per section boundary (9), `start: 'top 80%'`, `end: 'top 20%'` on the next section. The camera **holds** a section's shot while that section fills the viewport centre and **scrubs** to the next shot while the boundary crosses the middle 60% of the screen.
+- `path = Σ smoothstep(progress_k)`: a continuous value in [0, 9]. `from = floor(path)`, `t = fract(path)`. The rig reads it every frame; nothing goes through React state or the store.
+- Each shot is framed for the screen first (portrait shot, or lateral pan on wide screens), then the two framed shots are blended. Mid-move the camera rises and pulls back along a shallow **crane arc** (`sin(πt)`, scaled by the distance travelled), so a section change reads as one camera move instead of a slide.
+- Damping on top (rate 3.2, about a 0.3 s catch-up, like `scrub: 0.3`) smooths native, stepped wheel input.
+- **Navbar jumps:** `scrollToSection` sets a nav target. The camera flies straight to the destination shot instead of racing through every section in between, and path control resumes on arrival (2.2 s safety timeout if the jump is interrupted).
+- Overrides keep their priority: feature close-ups (`cameraFocus`) > nav target > scroll path; the Santa follow adjusts the aim on top.
+- **Reduced motion:** the shot cuts at the boundary's midpoint; no sweep, no arc, no parallax.
+- The triggers are built once all sections are mounted, and refreshed (debounced 200 ms) when the page height changes (phone "More" disclosures, etc.).
+
+**Text reveals** (`animations/useReveal.ts`, used by `Section` and the finale).
+- Played once when a section's top reaches 82% of the viewport. The heading rises line by line out of a SplitText line mask, the gold rule draws in, and the intro and content blocks fade up in a stagger.
+- The split is reverted when the animation ends, so the DOM and the heading's accessible name go back to the original. (SplitText is free and ships in the `gsap` package since 3.13; no new dependency.)
+- The hidden state is **opacity only**, never `visibility`. Unrevealed content stays focusable and readable by screen readers. Keyboard focus entering a section completes its reveal at once.
+- Reduced motion: nothing is hidden or animated.
+
+**Hero hand-off:** as the visitor scrolls on, the hero copy drifts up and dissolves (scrubbed, reversible) while the camera starts its first move.
+
+**First-appearance warm draw** (`warmDraw` in `three/StagedScene.tsx`). On ANGLE (Chrome on Windows) a program's first real draw still blocks after compiling. Measured: `getProgramInfoLog` took 177 ms in the Santa flight's first frame, which landed mid-sweep. Santa's subtree is now drawn once, hidden, into a 1×1 target set up like the real frames (a camera layer selects Santa plus the scene's lit lights) as soon as its shaders compile. A/B: the 133–183 ms Santa stall is gone (3 of 3 runs); the same work now happens during loading, before the canvas fades in. Warming the whole scene was tried and dropped: a 220–250 ms loading task with no other measurable gain.
+

@@ -42,6 +42,90 @@ export function compileLate(gl: THREE.WebGLRenderer, object: THREE.Object3D, cam
   return pending
 }
 
+function effectivelyVisible(o: THREE.Object3D) {
+  for (let n: THREE.Object3D | null = o; n; n = n.parent) if (!n.visible) return false
+  return true
+}
+
+/** Spare layer used only for the duration of a warm draw. */
+const WARM_LAYER = 31
+
+/**
+ * Phase 5 fix for a first-appearance stutter. Compiling is not the whole cost: on ANGLE (Chrome on
+ * Windows) a program's first real draw still blocks. Measured on the Santa flight: `getProgramInfoLog`
+ * took 177 ms inside its first frame, which, with the scroll-scrubbed camera, landed mid-sweep.
+ *
+ * So draw `subject` once, hidden, into a 1×1 target set up exactly like the real frames: the subject
+ * forced visible and unculled, the scene's lit lights included (the light count is part of every
+ * program's key) and nothing else drawn (a camera layer selects them). All flags are restored after.
+ * A/B on this machine: removes the 133–150 ms Santa stall. Warming the *whole* scene at startup was
+ * also tried and dropped: it cost a 220–250 ms task during loading for no other measurable gain.
+ */
+export function warmDraw(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, subject: THREE.Object3D) {
+  const t0 = performance.now()
+  const shown: THREE.Object3D[] = []
+  const unculled: THREE.Object3D[] = []
+  const layered: THREE.Object3D[] = []
+  const darkLights: THREE.Object3D[] = []
+  const tag = (o: THREE.Object3D) => {
+    if (!o.layers.isEnabled(WARM_LAYER)) {
+      o.layers.enable(WARM_LAYER)
+      layered.push(o)
+    }
+  }
+  scene.traverse((o) => {
+    if (!(o as THREE.Light).isLight || !o.visible) return
+    if (effectivelyVisible(o)) tag(o)
+    else darkLights.push(o) // stays dark even if the path below makes its parent visible
+  })
+  for (let n: THREE.Object3D | null = subject; n; n = n.parent) {
+    if (!n.visible) {
+      n.visible = true
+      shown.push(n)
+    }
+  }
+  subject.traverse((o) => {
+    if ((o as THREE.Light).isLight) return
+    if (!o.visible) {
+      o.visible = true
+      shown.push(o)
+    }
+    if (o.frustumCulled) {
+      o.frustumCulled = false
+      unculled.push(o)
+    }
+    tag(o)
+  })
+  darkLights.forEach((l) => (l.visible = false))
+
+  const mask = camera.layers.mask
+  camera.layers.set(WARM_LAYER)
+  const previous = gl.getRenderTarget()
+  if (offscreenCompile) {
+    gl.setRenderTarget(getCompileTarget())
+    gl.render(scene, camera)
+  } else {
+    // No composer: real frames go to the canvas, so warm there too, touching a single pixel
+    // (the next frame repaints the whole canvas).
+    const size = gl.getSize(new THREE.Vector2())
+    gl.setRenderTarget(null)
+    gl.setScissorTest(true)
+    gl.setScissor(0, 0, 1, 1)
+    gl.setViewport(0, 0, 1, 1)
+    gl.render(scene, camera)
+    gl.setScissorTest(false)
+    gl.setViewport(0, 0, size.x, size.y)
+  }
+  gl.setRenderTarget(previous)
+  camera.layers.mask = mask
+
+  shown.forEach((o) => (o.visible = false))
+  unculled.forEach((o) => (o.frustumCulled = true))
+  layered.forEach((o) => o.layers.disable(WARM_LAYER))
+  darkLights.forEach((l) => (l.visible = true))
+  performance.measure('scene:warm-draw', { start: t0, end: performance.now() })
+}
+
 function Stage({ name, hide, offscreen, onReady, children }: { name: string; hide: boolean; offscreen: boolean; onReady: () => void; children: ReactNode }) {
   const ref = useRef<THREE.Group>(null)
   const gl = useThree((s) => s.gl)

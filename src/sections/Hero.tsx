@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { Button } from '../components/ui/Button'
 import { scrollToSection } from '../lib/scroll'
 import { useWonderStore } from '../store/useWonderStore'
 import { DURATION, EASE } from '../animations/tokens'
 
-gsap.registerPlugin(useGSAP)
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 export function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -45,6 +46,20 @@ export function Hero() {
     { scope: root, dependencies: [reduced] },
   )
 
+  // Phase 5: as the visitor scrolls on, the headline drifts up and dissolves into the scene (scrubbed),
+  // handing the screen over to the camera's first move. Reverses when scrolling back up.
+  useGSAP(
+    () => {
+      if (reduced) return
+      const scrollTrigger = { trigger: root.current, start: 'top top', end: 'bottom 25%', scrub: true, invalidateOnRefresh: true }
+      gsap.to('[data-hero="content"]', { y: () => -window.innerHeight * 0.14, opacity: 0, ease: 'none', scrollTrigger })
+      // The reading scrim leaves faster than the copy: it is darkest at the hero's bottom (phones), so a
+      // lingering scrim ends in a hard line across the screen during the hand-off.
+      gsap.to('[data-hero="scrim"]', { opacity: 0, ease: 'none', scrollTrigger: { ...scrollTrigger, end: 'bottom 60%' } })
+    },
+    { scope: root, dependencies: [reduced] },
+  )
+
   return (
     <section
       id="home"
@@ -54,10 +69,11 @@ export function Hero() {
     >
       {/* Scrim keeps the headline at AA contrast whatever the scene does behind it. */}
       <div
+        data-hero="scrim"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(7,26,20,0.92)_0%,rgba(7,26,20,0.75)_38%,transparent_70%)] lg:bg-[linear-gradient(90deg,rgba(7,26,20,0.88)_0%,rgba(7,26,20,0.7)_34%,rgba(7,26,20,0.25)_52%,transparent_62%)]"
         aria-hidden="true"
       />
-      <div className="relative mx-auto w-full max-w-7xl">
+      <div data-hero="content" className="relative mx-auto w-full max-w-7xl">
         <div className="max-w-3xl">
           <h1 id="home-title" className="display text-[clamp(3rem,9vw,7.5rem)] leading-[0.92] text-snow">
             <span className="block overflow-hidden pb-[0.06em]">

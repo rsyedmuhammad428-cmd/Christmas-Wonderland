@@ -183,6 +183,13 @@ section[id] {
   transform: translateY(14px);
 }
 
+/* Phase 5 heading reveal (useReveal.ts): SplitText line masks. A little bottom room keeps descenders
+   (g, y, p) from being clipped by the mask; the negative margin keeps line spacing unchanged. */
+.reveal-line-mask {
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
 /* Reduced motion: kill CSS motion globally; JS systems read the store flag */
 @media (prefers-reduced-motion: reduce) {
   *,

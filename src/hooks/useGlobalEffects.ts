@@ -3,6 +3,7 @@ import { useWonderStore } from '../store/useWonderStore'
 import { SECTION_IDS, type SectionId } from '../lib/sections'
 import { startSmoothScroll, stopSmoothScroll, scrollToSection } from '../lib/scroll'
 import { applyCssTokens } from '../theme/tokens'
+import { createCameraPath } from '../lib/cameraPath'
 
 /** Mirrors prefers-reduced-motion into the store so 3D/GSAP systems can read it without React. */
 export function useReducedMotionSync() {
@@ -49,6 +50,15 @@ export function useActiveSectionTracking() {
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [setActive, sectionsReady])
+}
+
+/** Phase 5: builds the scroll-scrubbed camera path once every section is in the page. */
+export function useCameraPath() {
+  const sectionsReady = useWonderStore((s) => s.sectionsReady)
+  useEffect(() => {
+    if (!sectionsReady) return
+    return createCameraPath()
+  }, [sectionsReady])
 }
 
 /** Publishes palette + active sky preset from theme/tokens.ts onto :root (the 3D scene reads the same object). */

@@ -15,7 +15,7 @@ import { Santa } from './sections/Santa'
 import { Countdown } from './sections/Countdown'
 import { Wishes } from './sections/Wishes'
 import { Finale, Footer } from './sections/Finale'
-import { useActiveSectionTracking, useReducedMotionSync, useSkyAttribute, useSmoothScroll } from './hooks/useGlobalEffects'
+import { useActiveSectionTracking, useCameraPath, useReducedMotionSync, useSkyAttribute, useSmoothScroll } from './hooks/useGlobalEffects'
 import { hasWebGL } from './lib/webgl'
 import { useWonderStore } from './store/useWonderStore'
 import { useAudio } from './audio/useAudio'
@@ -188,6 +188,7 @@ export default function App() {
   useReducedMotionSync()
   useSmoothScroll()
   useActiveSectionTracking()
+  useCameraPath()
   useSkyAttribute()
   useAudio()
 

@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { useWonderStore } from '../../store/useWonderStore'
 import { emitScene } from '../../lib/sceneEvents'
-import { compileLate } from '../StagedScene'
+import { compileLate, warmDraw } from '../StagedScene'
 import { getGlowTexture } from '../lib/procedural'
 import { gold } from '../lib/materials'
 import { SantaSleigh } from './SantaSleigh'
@@ -165,7 +165,14 @@ export function SantaFlight() {
 
   // The GLB arrives after this stage was built: compile its (skinned) shaders now, off the main thread.
   useEffect(() => {
-    if (root.current) compileLate(gl, root.current, camera, scene)
+    const r = root.current
+    if (!r) return
+    let alive = true
+    // Then one hidden draw, so its first visible frame does not stall either (see warmDraw).
+    void compileLate(gl, r, camera, scene).then(() => alive && warmDraw(gl, scene, camera, r))
+    return () => {
+      alive = false
+    }
   }, [gl, camera, scene, team])
 
   // Triggers: the button, a first visit to the Santa section, and rare random fly-bys.

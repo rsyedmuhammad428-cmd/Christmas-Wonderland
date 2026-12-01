@@ -1,6 +1,7 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { SectionId } from '../../lib/sections'
+import { useReveal } from '../../animations/useReveal'
 
 interface SectionProps {
   id: SectionId
@@ -33,8 +34,11 @@ interface SectionProps {
 export function Section({ id, title, intro, align = 'left', children, className = '', minScreen = true, stage = 52, stageHint, stageContent }: SectionProps) {
   const column =
     align === 'center' ? 'mx-auto items-center text-center' : align === 'right' ? 'ml-auto items-start' : 'items-start'
+  const root = useRef<HTMLElement>(null)
+  useReveal(root)
   return (
     <section
+      ref={root}
       id={id}
       aria-labelledby={`${id}-title`}
       className={`relative z-10 px-4 pb-6 sm:px-8 md:py-(--space-section) lg:px-14 ${minScreen ? 'md:min-h-dvh' : ''} ${className}`}
@@ -56,11 +60,11 @@ export function Section({ id, title, intro, align = 'left', children, className 
       )}
       <div className="mx-auto w-full max-w-7xl max-md:glass-strong max-md:rounded-[1.5rem] max-md:px-5 max-md:py-6" data-mobile-card>
         <div className={`flex max-w-2xl flex-col gap-4 md:reading-scrim md:gap-5 ${column}`}>
-          <div className="rule-gold max-md:hidden" aria-hidden="true" />
-          <h2 id={`${id}-title`} className="display text-[2rem] leading-[1.08] text-snow sm:text-4xl">
+          <div className="rule-gold max-md:hidden" aria-hidden="true" data-reveal="rule" />
+          <h2 id={`${id}-title`} data-reveal="heading" className="display text-[2rem] leading-[1.08] text-snow sm:text-4xl">
             {title}
           </h2>
-          {intro && <div className="prose-measure text-base text-ink-muted sm:text-lg">{intro}</div>}
+          {intro && <div data-reveal="item" className="prose-measure text-base text-ink-muted sm:text-lg">{intro}</div>}
         </div>
         {children}
       </div>
