@@ -37,7 +37,7 @@ export function Countdown() {
       }
     >
       {!c.done && (
-        <div className="mt-12 max-md:mt-5">
+        <div className="mt-12 narrow:mt-5">
           {/* Static label for assistive tech; ticking digits are not announced (aria-live off). */}
           <p className="sr-only">
             Countdown to Christmas Day, {dateLabel}, at midnight local time. Approximately {c.days} days remaining.

@@ -1,0 +1,34 @@
+== p5 desktop
+FAIL  camera moves continuously while scrubbing (no cuts)  — 355 frames over 6.8 s; largest per-frame move 0.67 units vs smallest shot-to-shot gap 2.17 (a cut would be ~100% of a gap) (path length 50.8), worst frame 50 ms
+20/21 passed
+== p5 phone
+15/15 passed
+== p5 768x1024
+FAIL  camera moves continuously while scrubbing (no cuts)  — 408 frames over 7.5 s; largest per-frame move 1.16 units vs smallest shot-to-shot gap 1.37 (a cut would be ~100% of a gap) (path length 89.9), worst frame 116 ms
+20/21 passed
+== p5 1024x768
+FAIL  camera moves continuously while scrubbing (no cuts)  — 366 frames over 6.9 s; largest per-frame move 0.85 units vs smallest shot-to-shot gap 2.30 (a cut would be ~100% of a gap) (path length 50.6), worst frame 83 ms
+20/21 passed
+== touchtest
+{"swipeSpin":{"spinChange":2.31,"scrolled":0},"verticalSwipe":{"scrolled":205,"spinChange":0},"tapTree":{"at":{"x":195,"y":234},"ornamentsBefore":0,"after":1},"tapGift":{"at":{"x":215,"y":293},"request":"ruby","card":"ruby"},"tapStar":{"found":true,"changed":true},"errors":[]}
+== gifttest
+(node:18792)TimeoutNegativeWarning:-225isanegativenumber.Timeoutdurationwassetto1.(Use`node--trace-warnings...`toshowwherethewarningwascreated){"domPath":{"phase":"open","card":"ruby","cardText":"Anopendoorineverycottageonthelane,andaseatbythefirewheneveryouneedone.","focused":"Closegiftmessage","cameraFocus":true,"locks":1},"afterEscape":{"card":null,"cameraFocus":null,"locks":0},"giftScreenPoint":{"x":783,"y":652},"domAtPoint":"DIV.mt-9flexflex-wrapgap-3","cursorOnHover":"pointer","after3DClick":{"request":"emerald","phase":"opening"},"after3DCard":"emerald","textClickTriggered":false,"after
+== globetest
+{"clickAt":{"x":371,"y":349},"before":0,"during":{"req":1,"focus":true,"locks":1},"after":{"focus":null,"locks":0},"viaButton":{"req":2,"status":"Thesnowisswirlinginsidetheglobe."},"errors":[]}
+== skiptest
+{"desktop":{"globeSkipButtonShown":true,"afterGlobeSkip":{"focus":null,"locks":0},"giftSkipButtonShown":true,"afterGiftSkip":{"card":"emerald","phase":"open"},"errors":[]},"phone":{"globeSkipButtonShown":true,"afterGlobeSkip":{"focus":null,"locks":0},"giftSkipButtonShown":true,"afterGiftSkip":{"card":"emerald","phase":"open"},"errors":[]}}
+== villagetest
+{"clickAt":{"x":852,"y":399},"cursor":"pointer","open":"lantern","message":"Leavealanterninyourwindowtonight.Somebodyfindingthe","expanded":"LanternLodge","errors":[]}
+== contrast
+checked 273 text elements
+ALL PASS (AA)
+== shots 360 740
+{"viewport":"360x740","quality":"low","info":{"home":{"sectionH":740,"overflowX":false},"wonderland":{"sectionH":1171,"overflowX":false},"snowglobe":{"sectionH":760,"overflowX":false},"magic":{"sectionH":780,"overflowX":false},"tree":{"sectionH":1214,"overflowX":false},"gifts":{"sectionH":796,"overflowX":false},"santa":{"sectionH":864,"overflowX":false},"countdown":{"sectionH":849,"overflowX":false},"wishes":{"sectionH":877,"overflowX":false},"finale":{"sectionH":740,"overflowX":false}},"errors":[]}
+== shots 768 1024
+{"viewport":"768x1024","quality":"low","info":{"home":{"sectionH":1024,"overflowX":false},"wonderland":{"sectionH":1316,"overflowX":false},"snowglobe":{"sectionH":864,"overflowX":false},"magic":{"sectionH":925,"overflowX":false},"tree":{"sectionH":1283,"overflowX":false},"gifts":{"sectionH":895,"overflowX":false},"santa":{"sectionH":951,"overflowX":false},"countdown":{"sectionH":754,"overflowX":false},"wishes":{"sectionH":969,"overflowX":false},"finale":{"sectionH":1024,"overflowX":false}},"errors":[]}
+== shots 1024 768
+{"viewport":"1024x768","quality":"low","info":{"home":{"sectionH":768,"overflowX":false},"wonderland":{"sectionH":997,"overflowX":false},"snowglobe":{"sectionH":768,"overflowX":false},"magic":{"sectionH":1178,"overflowX":false},"tree":{"sectionH":1110,"overflowX":false},"gifts":{"sectionH":768,"overflowX":false},"santa":{"sectionH":812,"overflowX":false},"countdown":{"sectionH":768,"overflowX":false},"wishes":{"sectionH":1061,"overflowX":false},"finale":{"sectionH":768,"overflowX":false}},"errors":[]}
+== shots 1280 800
+{"viewport":"1280x800","quality":"low","info":{"home":{"sectionH":800,"overflowX":false},"wonderland":{"sectionH":1004,"overflowX":false},"snowglobe":{"sectionH":800,"overflowX":false},"magic":{"sectionH":976,"overflowX":false},"tree":{"sectionH":1118,"overflowX":false},"gifts":{"sectionH":800,"overflowX":false},"santa":{"sectionH":820,"overflowX":false},"countdown":{"sectionH":800,"overflowX":false},"wishes":{"sectionH":1014,"overflowX":false},"finale":{"sectionH":800,"overflowX":false}},"errors":[]}
+== shots 1920 1080
+{"viewport":"1920x1080","quality":"low","info":{"home":{"sectionH":1080,"overflowX":false},"wonderland":{"sectionH":1080,"overflowX":false},"snowglobe":{"sectionH":1080,"overflowX":false},"magic":{"sectionH":1080,"overflowX":false},"tree":{"sectionH":1185,"overflowX":false},"gifts":{"sectionH":1080,"overflowX":false},"santa":{"sectionH":1080,"overflowX":false},"countdown":{"sectionH":1080,"overflowX":false},"wishes":{"sectionH":1115,"overflowX":false},"finale":{"sectionH":1080,"overflowX":false}},"errors":[]}

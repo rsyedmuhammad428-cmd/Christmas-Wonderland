@@ -11,6 +11,14 @@ import type { QualityTier } from './tiers'
 const SOFTWARE = /swiftshader|llvmpipe|softpipe|basic render driver|microsoft basic/i
 const INTEGRATED = /intel|(?:^|\W)hd graphics|uhd|iris|radeon\(tm\) graphics|radeon graphics|vega \d+ graphics|mali|adreno|powervr|apple gpu|videocore/i
 
+/**
+ * Software WebGL (SwiftShader, llvmpipe, Microsoft Basic Render): no GPU acceleration, so every frame of
+ * the 3D scene runs on the CPU. Measured (Phase 6): Lighthouse's headless Chrome renders this way and
+ * logged 18 s of main-thread blocking on load. The static poster is the better page there, so App.tsx
+ * treats it like "no WebGL" (unless `?quality=` forces the 3D on).
+ */
+export const isSoftwareRenderer = (renderer: string) => SOFTWARE.test(renderer)
+
 export function capTierForGpu(tier: QualityTier, renderer: string): QualityTier {
   if (!renderer) return tier
   if (SOFTWARE.test(renderer)) return 'low'

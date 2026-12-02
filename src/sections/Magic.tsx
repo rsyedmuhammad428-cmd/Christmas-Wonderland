@@ -21,11 +21,11 @@ export function Magic() {
         </p>
       }
     >
-      <div className="mt-12 grid gap-10 max-md:mt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="mt-12 grid gap-10 narrow:mt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* Left column stays open so the aurora and fireflies show through. */}
         <div className="hidden lg:block" aria-hidden="true" />
         <MobileMore label="The five kinds of magic">
-        <dl className="glass flex flex-col divide-y divide-gold/12 rounded-panel px-5 sm:px-6 max-md:mt-3 max-md:border-0 max-md:bg-transparent max-md:px-0 max-md:shadow-none max-md:backdrop-blur-none">
+        <dl className="glass flex flex-col divide-y divide-gold/12 rounded-panel px-5 sm:px-6 narrow:mt-3 narrow:border-0 narrow:bg-transparent narrow:px-0 narrow:shadow-none narrow:backdrop-blur-none">
           {EFFECTS.map((e) => (
             <div key={e.name} className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
               <dt className="display text-xl text-gold">{e.name}</dt>

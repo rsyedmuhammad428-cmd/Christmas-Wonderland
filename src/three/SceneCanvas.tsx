@@ -44,7 +44,7 @@ function TickerDriver() {
     gsap.ticker.add(tick)
     // Debug handle for measurement scripts (?debug in the URL only).
     if (new URLSearchParams(location.search).has('debug'))
-      (window as unknown as { __wonder: unknown }).__wonder = { gl, scene, camera, store: useWonderStore }
+      (window as unknown as { __wonder: unknown }).__wonder = { gl, scene, camera, store: useWonderStore, THREE }
     return () => gsap.ticker.remove(tick)
   }, [advance, gl, scene, camera])
   return null

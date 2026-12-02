@@ -311,3 +311,46 @@ The gift holds an interaction lock until the card closes. Reduced motion shorten
 
 **First-appearance warm draw** (`warmDraw` in `three/StagedScene.tsx`). On ANGLE (Chrome on Windows) a program's first real draw still blocks after compiling. Measured: `getProgramInfoLog` took 177 ms in the Santa flight's first frame, which landed mid-sweep. Santa's subtree is now drawn once, hidden, into a 1×1 target set up like the real frames (a camera layer selects Santa plus the scene's lit lights) as soon as its shaders compile. A/B: the 133–183 ms Santa stall is gone (3 of 3 runs); the same work now happens during loading, before the canvas fades in. Warming the whole scene was tried and dropped: a 220–250 ms loading task with no other measurable gain.
 
+Correction (Phase 6): the remaining 100–150 ms frames at the start of the first scroll were **not** the village's first draw. They were Chrome building the navbar's backdrop-blur layer over the live canvas the moment it turned to glass. See §18.
+
+## 18. Phase 6: final quality
+
+**First-scroll stall: the navbar blur** (`components/layout/Navbar.tsx`). Isolated with fresh-browser A/B runs (each variant in its own browser launch: Chrome keeps compiled GPU programs for the whole browser session, so only the first page shows first-use costs):
+
+| Variant | Worst frames, first 1.5 s of scrolling |
+|---|---|
+| As shipped in Phase 5 | 133–216 ms |
+| 3D canvas hidden | 133–233 ms, so not WebGL |
+| Full-size off-screen village pre-render | 133–216 ms, no help |
+| All `backdrop-filter` removed | 51–83 ms |
+| Navbar backdrop-filter removed | 67–83 ms |
+| **Fix: blur layer built at load, opacity-only fade** | **0–100 ms** |
+
+The glass is now a child layer that exists, blurred, from page load at 1% opacity; scrolling only changes its opacity. Result: the Phase 5 "no cuts" check passes 3 of 3 runs (worst frame 33–35 ms, was 100–150 ms).
+
+**Layout by shape** (`wide:` and `narrow:` custom variants in `styles/index.css`, `NARROW_QUERY` in `lib/layout.ts`):
+- `wide` is landscape and at least 768 px wide. `narrow` is everything else.
+- Before, the layout switched at 768 px of width while the camera switched on aspect ratio. Portrait tablets therefore got the desktop text column right on top of the subject the portrait camera had centred.
+- Phones and landscape screens are unchanged.
+
+**Deploy config** (`vercel.json`):
+- an SPA fallback (real files are served first)
+- a one-day cache with background revalidation for `/models/*` (unhashed names)
+- `nosniff` and a referrer policy
+- a `robots.txt`
+
+**Software WebGL gets the poster** (`isSoftwareRenderer` in `quality/gpuClass.ts`, checked in `App.tsx` `warmGpuChannel`):
+- SwiftShader, llvmpipe and Microsoft Basic Render have no GPU, so the CPU draws every frame.
+- Measured in headless Chrome forced onto SwiftShader: 2418 ms of main-thread blocking with the 3D on, 173 ms with the poster.
+- These visitors now get the no-WebGL page (§14). `?quality=` still forces the 3D on.
+
+**Camera continuity, re-measured.** The Phase 5 "no cuts" check compared the largest per-frame camera move with the *smallest* shot-to-shot gap on the page. On phones and tablets the largest moves happen while crossing the *largest* gaps (home → wonderland is 30 units on a phone), so the check failed without any cut. The Phase 6 measure (`cutdiag`) divides each frame's move by the gap of the boundary being crossed at that moment:
+
+| Viewport | Worst single-frame move, as a share of the gap being crossed |
+|---|---|
+| 390×844 | 4.9% |
+| 768×1024 | 13.6% (one 117 ms frame) |
+| 1024×768 | 8.6% |
+| 1280×800 | 11.2% (one 67 ms frame) |
+
+A cut would be 100%. There are none.

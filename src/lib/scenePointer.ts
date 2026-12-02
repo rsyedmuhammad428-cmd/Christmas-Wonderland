@@ -1,3 +1,4 @@
+import { isNarrowLayout } from './layout'
 /**
  * Pointer events reach the 3D scene through the page (R3F eventSource = #root), so a click on a
  * button or a paragraph would otherwise also click whatever 3D object is behind it.
@@ -13,8 +14,8 @@ export function blocksScene(native: Event | undefined): boolean {
   const target = native?.target as Element | null | undefined
   if (!target || !(target instanceof Element)) return false
   if (target.closest(BLOCKING)) return true
-  // Phone "stage + card" layout: the section card is glass only below 768 px (see Section.tsx).
-  if (target.closest('[data-mobile-card]') && window.matchMedia('(max-width: 767px)').matches) return true
+  // "Stage + card" layout (phones, portrait tablets): the section card is solid glass there (see Section.tsx).
+  if (target.closest('[data-mobile-card]') && isNarrowLayout()) return true
   // Text: an element with its own visible text nodes (headings, paragraphs, list items).
   for (const node of Array.from(target.childNodes)) {
     if (node.nodeType === Node.TEXT_NODE && node.textContent && node.textContent.trim().length > 0) return true

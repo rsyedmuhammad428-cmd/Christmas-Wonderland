@@ -40,26 +40,26 @@ export function Gifts() {
         </p>
       }
     >
-      <ul className="glass mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-6 rounded-panel p-4 sm:grid-cols-3 sm:p-6 lg:grid-cols-5 max-md:mt-5 max-md:grid-cols-5 max-md:gap-1 max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:shadow-none max-md:backdrop-blur-none">
+      <ul className="glass mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-6 rounded-panel p-4 sm:grid-cols-3 sm:p-6 lg:grid-cols-5 narrow:mt-5 narrow:grid-cols-5 narrow:gap-1 narrow:border-0 narrow:bg-transparent narrow:p-0 narrow:shadow-none narrow:backdrop-blur-none">
         {GIFTS.map((g) => {
           const phase = phases[g.id]
           return (
-            <li key={g.id} className={g.id === 'midnight' ? 'col-span-2 sm:col-span-1 max-md:col-span-1' : ''}>
+            <li key={g.id} className={g.id === 'midnight' ? 'col-span-2 sm:col-span-1 narrow:col-span-1' : ''}>
               <button
                 type="button"
                 onClick={() => requestGiftOpen(g.id)}
                 disabled={phase === 'opening'}
                 aria-label={`${g.name}. ${phase === 'open' ? 'Opened, read the message again' : 'Open this gift'}`}
-                className="group mx-auto flex w-full max-w-44 flex-col items-center gap-3 rounded-card p-3 cursor-pointer disabled:cursor-wait max-md:gap-1 max-md:p-1"
+                className="group mx-auto flex w-full max-w-44 flex-col items-center gap-3 rounded-card p-3 cursor-pointer disabled:cursor-wait narrow:gap-1 narrow:p-1"
               >
-                <span className="block size-24 transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:-translate-y-2 sm:size-28 max-md:size-14">
+                <span className="block size-24 transition-transform duration-(--duration-slow) ease-(--ease-out-soft) group-hover:-translate-y-2 sm:size-28 narrow:size-14">
                   <GiftIcon box={g.box} ribbon={g.ribbon} />
                 </span>
-                <span className="text-center text-sm text-snow max-md:hidden" aria-hidden="true">
+                <span className="text-center text-sm text-snow narrow:hidden" aria-hidden="true">
                   {g.name}
                 </span>
-                <span className="text-xs text-snow max-md:text-[0.7rem]" aria-hidden="true">
-                  {phase === 'open' ? (<><span className="md:hidden">Read</span><span className="max-md:hidden">Opened, read again</span></>) : phase === 'opening' ? 'Opening…' : (<><span className="md:hidden">Open</span><span className="max-md:hidden">Open this gift</span></>)}
+                <span className="text-xs text-snow narrow:text-[0.7rem]" aria-hidden="true">
+                  {phase === 'open' ? (<><span className="wide:hidden">Read</span><span className="narrow:hidden">Opened, read again</span></>) : phase === 'opening' ? 'Opening…' : (<><span className="wide:hidden">Open</span><span className="narrow:hidden">Open this gift</span></>)}
                 </span>
               </button>
             </li>
@@ -67,7 +67,7 @@ export function Gifts() {
         })}
       </ul>
 
-      <div className="md:reading-scrim mx-auto mt-6 flex w-fit flex-col items-center gap-2 max-md:mt-3">
+      <div className="wide:reading-scrim mx-auto mt-6 flex w-fit flex-col items-center gap-2 narrow:mt-3">
         <p className="text-sm text-snow" aria-live="polite">
           {openedCount === 0 ? 'All five are still wrapped.' : `${openedCount} of 5 opened.`}
         </p>

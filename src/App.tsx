@@ -20,7 +20,7 @@ import { hasWebGL } from './lib/webgl'
 import { useWonderStore } from './store/useWonderStore'
 import { useAudio } from './audio/useAudio'
 import GpuWarmWorker from './lib/gpuWarm.worker?worker'
-import { capTierForGpu } from './quality/gpuClass'
+import { capTierForGpu, isSoftwareRenderer } from './quality/gpuClass'
 
 /** Below-the-fold sections, mounted one per task after first paint (Phase 3 startup fix). */
 const DEFERRED_SECTIONS: ComponentType[] = [Wonderland, SnowGlobe, Magic, TreeDecorator, Gifts, Santa, Countdown, Wishes, Finale]
@@ -70,6 +70,12 @@ function warmGpuChannel(): Promise<boolean> {
         const st = useWonderStore.getState()
         const capped = capTierForGpu(st.baseQuality, renderer)
         if (capped !== st.baseQuality) st.setBaseQuality(capped)
+      }
+      // Software rendering only (no GPU): the poster page beats a 3D scene drawn on the CPU (see gpuClass.ts).
+      if (renderer && !forced && isSoftwareRenderer(renderer)) {
+        resolve(false)
+        setTimeout(() => w.terminate(), 0)
+        return
       }
       // Main-thread probe, in its own task. The worker alone is not proof: WebGL can be blocked on the main
       // thread only (e.g. --disable-3d-apis). With the GPU channel already warm this costs ~20 ms, not ~40–370.

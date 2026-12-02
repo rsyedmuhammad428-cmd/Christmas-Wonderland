@@ -26,8 +26,8 @@ export function Santa() {
         </p>
       }
     >
-      <div className="mt-12 grid gap-10 max-md:mt-2 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <div className="md:reading-scrim">
+      <div className="mt-12 grid gap-10 narrow:mt-2 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+        <div className="wide:reading-scrim">
           <MobileMore label="Tonight’s flight path">
           <h3 className="display mb-4 text-xl text-snow">Tonight’s flight path</h3>
           {/* A real sequence, so an ordered list is the right structure. */}
@@ -39,7 +39,7 @@ export function Santa() {
             ))}
           </ol>
           </MobileMore>
-          <Button className="mt-8 max-md:mt-4" onClick={request} aria-disabled={flying}>
+          <Button className="mt-8 narrow:mt-4" onClick={request} aria-disabled={flying}>
             {flying ? 'Santa is in the sky' : 'Watch Santa Fly Again'}
           </Button>
           {/* Text equivalent of the flight (and of the sleigh bells, when sound is on). */}

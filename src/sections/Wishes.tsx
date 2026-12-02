@@ -111,14 +111,14 @@ export function Wishes() {
       stageHint="Tap a star in the sky"
       stageContent={starField(true)}
     >
-      <div className="mt-12 grid gap-10 max-md:mt-3 max-md:gap-2 lg:grid-cols-2 lg:items-start">
+      <div className="mt-12 grid gap-10 narrow:mt-3 narrow:gap-2 lg:grid-cols-2 lg:items-start">
         <div>
-          <div className="max-md:hidden">{starField(false)}</div>
+          <div className="narrow:hidden">{starField(false)}</div>
           <figure className="mt-4" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.blockquote
                 key={index}
-                className="display text-2xl leading-snug text-snow sm:text-3xl max-md:text-[1.6rem]"
+                className="display text-2xl leading-snug text-snow sm:text-3xl narrow:text-[1.6rem]"
                 initial={reduced ? false : { opacity: 0, y: 8, filter: 'blur(4px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={reduced ? { opacity: 1 } : { opacity: 0, y: -6, filter: 'blur(4px)' }}
@@ -156,7 +156,7 @@ export function Wishes() {
         </div>
 
         <MobileMore label="Turn it into a greeting card">
-        <GlassPanel as="article" className="p-5 sm:p-7 max-md:mt-3 max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:shadow-none max-md:backdrop-blur-none">
+        <GlassPanel as="article" className="p-5 sm:p-7 narrow:mt-3 narrow:border-0 narrow:bg-transparent narrow:p-0 narrow:shadow-none narrow:backdrop-blur-none">
           <h3 className="display text-2xl text-snow">Your greeting card</h3>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">

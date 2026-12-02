@@ -107,7 +107,7 @@ export function TreeDecorator() {
       intro={
         <p>
           Choose an ornament and a colour, then {webglActive ? 'tap a branch of the tree to hang it' : 'hang it on the tree'}.
-          <span className="max-md:hidden">
+          <span className="narrow:hidden">
             {' '}
             Switch the lights, try a different glow, or turn on golden sparkle. The buttons below do everything from the
             keyboard too.
@@ -115,9 +115,9 @@ export function TreeDecorator() {
         </p>
       }
     >
-      <div className="mt-12 grid gap-8 max-md:mt-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start">
+      <div className="mt-12 grid gap-8 narrow:mt-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start">
         {/* On phones this sits inside the section card already, so the panel drops its own glass. */}
-        <GlassPanel className="flex flex-col gap-6 p-5 sm:p-6 max-md:gap-5 max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:shadow-none max-md:backdrop-blur-none">
+        <GlassPanel className="flex flex-col gap-6 p-5 sm:p-6 narrow:gap-5 narrow:border-0 narrow:bg-transparent narrow:p-0 narrow:shadow-none narrow:backdrop-blur-none">
           <div>
             <p id={kindLabel} className="mb-2 text-sm text-snow">
               Ornament
@@ -188,7 +188,7 @@ export function TreeDecorator() {
           )}
 
           <MobileMore label="Lights and glow" className="-mt-1">
-          <div className="flex flex-col gap-3 border-t border-gold/12 pt-5 max-md:mt-4">
+          <div className="flex flex-col gap-3 border-t border-gold/12 pt-5 narrow:mt-4">
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" aria-pressed={t.lightsOn} onClick={() => a.setTreeLights(!t.lightsOn)}>
                 <Lightbulb className="size-4" aria-hidden="true" />

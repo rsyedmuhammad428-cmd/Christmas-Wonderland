@@ -23,7 +23,7 @@ export function SnowGlobe() {
         </p>
       }
     >
-      <div className="mt-8 flex flex-col items-start gap-3 max-md:mt-5 md:ml-auto md:max-w-2xl">
+      <div className="mt-8 flex flex-col items-start gap-3 narrow:mt-5 wide:ml-auto wide:max-w-2xl">
         <Button onClick={shake}>Shake the snow globe</Button>
         <p className="text-sm text-snow" aria-live="polite">
           {shakes > 0 ? (webgl ? 'The snow is swirling inside the globe.' : 'Imagine the snow swirling inside the glass.') : ''}

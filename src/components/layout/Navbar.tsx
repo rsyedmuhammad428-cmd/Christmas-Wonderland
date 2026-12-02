@@ -62,10 +62,21 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-(--duration-slow) ${
-        scrolled || open ? 'border-b border-gold/15 bg-emerald-deep/70 backdrop-blur-xl' : 'border-b border-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[border-color] duration-(--duration-slow) ${
+        scrolled || open ? 'border-gold/15' : 'border-transparent'
       }`}
     >
+      {/*
+        Glass layer. It exists, blurred, from page load at 1% opacity, and scrolling only fades its opacity.
+        Turning backdrop-filter on at the first scroll (and transitioning it) made Chrome build the blur
+        layer over the live canvas mid-scroll: 133–216 ms frames on the HD 520 test PC (Phase 6).
+      */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 -z-10 bg-emerald-deep/70 backdrop-blur-xl transition-opacity duration-(--duration-slow) ${
+          scrolled || open ? 'opacity-100' : 'opacity-[0.01]'
+        }`}
+      />
       <nav aria-label="Main" className="mx-auto flex h-(--nav-h) max-w-7xl items-center justify-between gap-4 px-4 sm:px-8 lg:px-14">
         <a
           href="#home"

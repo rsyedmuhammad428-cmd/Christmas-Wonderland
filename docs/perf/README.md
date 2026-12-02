@@ -172,3 +172,22 @@ Settled sections cost the same as before: Phase 5 adds no per-frame work beyond 
 
 Contrast: 290 text elements at 360/768/1280/1920, all pass AA (now including `#snowglobe`).
 
+
+## Phase 6 (final quality)
+
+Logs: `phase6/regress-p6.txt` (functional suite, contrast, layout checks), `phase6/lighthouse-mobile.json`. Screenshots: `docs/screenshots/phase6/` (10 sections × 360×740, 768×1024, 1024×768, 1280×800, 1920×1080).
+
+| Check | Result |
+|---|---|
+| Lighthouse, mobile (accessibility / best practices / SEO) | 100 / 100 / 100 |
+| Lighthouse performance | 59. FCP 0.8 s, LCP 3.1 s, CLS 0. Blocking time is high because the live WebGL render loop runs on every frame and Lighthouse multiplies it by 4 for its simulated phone. Measured unthrottled on the HD 520: 739 ms of blocking during load. |
+| Contrast (360/768/1280/1920) | 273 of 273 text elements pass AA |
+| Console errors or warnings | 0 in all 10 test runs (desktop, phone, two tablet sizes, interaction tests) |
+| Horizontal overflow | none, any section, any of the 5 viewports |
+| No WebGL (`--disable-3d-apis`) | poster plus CSS snow; countdown ticks; wishes change; 0 errors |
+| Software WebGL (SwiftShader) | poster: 173 ms of blocking (3D forced on: 2418 ms) |
+| Reduced motion | no hero transform, 16 CSS flakes, instant jumps, gift dialog focus in and out |
+| Links | 4 external links return 200; `/CREDITS.md`, `/robots.txt`, `/models/stag.glb` are served with the right types |
+| Camera continuity (`cutdiag`) | worst single-frame move is 5–14% of the gap being crossed (a cut is 100%) |
+
+**First scroll on DPR-2 touch viewports:** 67–183 ms frames on the HD 520 in headless Chrome. Long-animation-frame data shows no script, and 5–7 ms of main-thread render work in those frames. A/B tests (canvas hidden, all blur removed) don't change them, so the time is spent in browser raster or compositor work, outside app code. Not reproduced on a real device yet.

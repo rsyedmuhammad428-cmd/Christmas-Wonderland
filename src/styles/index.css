@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+/*
+  Layout switch by screen *shape*, not width alone (Phase 6 tablet fix).
+  wide:   desktop layout, reading column over the scene: landscape screens ≥ 768 px wide.
+  narrow: "3D stage + card" layout: phones, and every portrait screen (tablets, rotated monitors).
+          It matches the camera, which frames by aspect: on portrait screens its portrait shots centre
+          the subject exactly where the desktop text column would cover it.
+  Keep in sync with NARROW_QUERY in lib/layout.ts and `aspect < 1` in three/rig/CameraRig.tsx.
+*/
+@custom-variant wide (@media (min-width: 48rem) and (orientation: landscape));
+@custom-variant narrow (@media not all and (min-width: 48rem) and (orientation: landscape));
+
 /* ─────────────────────────────────────────────────────────────
    Christmas Wonderland — design tokens
    Palette is fixed by the brief (§4). Everything else derives
@@ -117,7 +128,7 @@ section[id] {
   scroll-margin-top: var(--nav-h);
 }
 
-/* Declared with @utility (not plain classes) so responsive variants work: max-md:glass-strong, md:reading-scrim. */
+/* Declared with @utility (not plain classes) so responsive variants work: narrow:glass-strong, wide:reading-scrim. */
 @utility glass {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);

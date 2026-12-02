@@ -35,9 +35,9 @@ export function Wonderland() {
         </p>
       }
     >
-      <div className="mt-14 grid gap-8 max-md:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end">
+      <div className="mt-14 grid gap-8 narrow:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end">
         {/* Glass on larger screens: Santa's random fly-by and its trail can cross behind this list. */}
-        <div className="md:glass md:max-w-md md:rounded-panel md:p-5">
+        <div className="wide:glass wide:max-w-md wide:rounded-panel wide:p-5">
           <h3 className="display mb-4 text-xl text-snow">Knock on a door</h3>
           <ul className="flex flex-col gap-1" aria-label="Village cottages">
             {COTTAGES.map((c) => {
