@@ -163,12 +163,15 @@ export class AudioEngine {
     const g = this.musicBus.gain
     g.cancelScheduledValues(t)
     g.setValueAtTime(g.value, t)
-    // Fade in over 2 s, out over 1.2 s.
-    g.linearRampToValueAtTime(on ? this.musicLevel * 0.5 : 0, t + (on ? 2 : 1.2))
+    // Fade in over 80 ms, out over 1.2 s. The fade-in was 2 s: the first notes played into a near-silent bus, so the
+    // music seemed to start a second or more after the click (measured offline: first audible at 780 ms).
+    // Each music-box note has its own soft attack, so a short fade does not click.
+    g.linearRampToValueAtTime(on ? this.musicLevel * 0.5 : 0, t + (on ? 0.08 : 1.2))
     if (on && !this.timer) {
-      this.nextTime = t + 0.15
+      this.nextTime = t + 0.03
       this.nextBassTime = this.nextTime
       this.timer = window.setInterval(() => this.schedule(), 60)
+      this.schedule() // first notes now, not on the first interval tick
     }
     if (!on && this.timer) {
       const stopAt = performance.now() + 1300
@@ -323,8 +326,11 @@ export class AudioEngine {
         this.noise(t, 1.6, 900, 0.07, 3000)
         break
       case 'knock':
-        this.thud(t)
-        this.thud(t + 0.22)
+        // Three raps on a wooden door, with the music ducked so they are heard over it.
+        this.duck(t, 1.1)
+        this.rap(t)
+        this.rap(t + 0.2)
+        this.rap(t + 0.4)
         break
       case 'whoosh':
         this.noise(t, 1.2, 400, 0.12, 1800)
@@ -413,19 +419,57 @@ export class AudioEngine {
     src.stop(t + dur + 0.05)
   }
 
-  private thud(t: number) {
+  /**
+   * One knuckle rap on a wooden door. The old knock was a 140→60 Hz sine thump: phone and laptop speakers
+   * barely reproduce anything below ~200 Hz, so it was close to silent there, and inaudible under the music.
+   * This one puts its energy where small speakers work: a short bandpassed "tock" (noise at ~1.4 kHz)
+   * for the knuckle, plus a hollow wooden body resonance (~230 Hz and ~520 Hz).
+   */
+  private rap(t: number) {
     const c = this.ctx!
-    const o = c.createOscillator()
-    o.type = 'sine'
-    o.frequency.setValueAtTime(140, t)
-    o.frequency.exponentialRampToValueAtTime(60, t + 0.12)
-    const g = c.createGain()
-    g.gain.setValueAtTime(0, t)
-    g.gain.linearRampToValueAtTime(0.25, t + 0.004)
-    g.gain.exponentialRampToValueAtTime(0.0005, t + 0.18)
-    o.connect(g).connect(this.sfxBus)
-    o.start(t)
-    o.stop(t + 0.2)
+    // Knuckle click
+    const src = c.createBufferSource()
+    src.buffer = this.noiseBuffer(0.1)
+    const bp = c.createBiquadFilter()
+    bp.type = 'bandpass'
+    bp.frequency.value = 1400
+    bp.Q.value = 2.5
+    const cg = c.createGain()
+    cg.gain.setValueAtTime(0, t)
+    cg.gain.linearRampToValueAtTime(0.9, t + 0.002)
+    cg.gain.exponentialRampToValueAtTime(0.001, t + 0.045)
+    src.connect(bp).connect(cg).connect(this.sfxBus)
+    src.start(t)
+    src.stop(t + 0.06)
+    // Wooden body
+    for (const [f0, amp, decay] of [
+      [230, 0.32, 0.12],
+      [520, 0.16, 0.07],
+    ]) {
+      const o = c.createOscillator()
+      o.type = 'triangle'
+      o.frequency.setValueAtTime(f0 * 1.15, t)
+      o.frequency.exponentialRampToValueAtTime(f0, t + 0.03)
+      const g = c.createGain()
+      g.gain.setValueAtTime(0, t)
+      g.gain.linearRampToValueAtTime(amp, t + 0.003)
+      g.gain.exponentialRampToValueAtTime(0.0005, t + decay)
+      o.connect(g).connect(this.sfxBus)
+      o.start(t)
+      o.stop(t + decay + 0.02)
+    }
+  }
+
+  /** Briefly lowers the music so a short effect is heard over it, then restores the section level. */
+  private duck(t: number, dur: number) {
+    if (!this.musicOn) return
+    const g = this.musicBus.gain
+    const level = this.musicLevel * 0.5
+    g.cancelScheduledValues(t)
+    g.setValueAtTime(g.value, t)
+    g.linearRampToValueAtTime(level * 0.35, t + 0.05)
+    g.setValueAtTime(level * 0.35, t + dur)
+    g.linearRampToValueAtTime(level, t + dur + 0.4)
   }
 
   private noiseCache = new Map<number, AudioBuffer>()
